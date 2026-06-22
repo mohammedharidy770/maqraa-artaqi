@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعدادات — مَقْرَأَةُ ارْتَقِ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;700;900&family=Amiri+Quran&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-dark: #032F27;
+            --green-mid: #0C4D40;
+            --green-light: #1E6A59;
+            --gold-main: #D4AF37;
+            --gold-light: #E6C75A;
+            --gold-dark: #B08A22;
+            --bg-main: #001B17;
+            --bg-element: #072D25;
+            --bg-card: #0A3A30;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B8C1BD;
+            --border: rgba(212,175,55,0.20);
+            --shadow-light: 0 4px 10px rgba(0,0,0,0.15);
+            --shadow-medium: 0 8px 20px rgba(0,0,0,0.25);
+            --shadow-strong: 0 15px 35px rgba(0,0,0,0.35);
+            --font-main: 'Cairo', sans-serif;
+            --font-quran: 'Amiri Quran', serif;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 999px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: var(--radius-full); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        .fade-up { animation: fadeUp 0.6s ease-out forwards; opacity: 0; }
+        .scale-in { animation: scaleIn 0.5s ease-out forwards; opacity: 0; }
+        .slide-in { animation: slideIn 0.4s ease-out forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed; right: 0; top: 0; width: 260px; height: 100vh;
+            background: linear-gradient(180deg, var(--bg-element) 0%, var(--green-dark) 100%);
+            border-left: 1px solid var(--border); z-index: 1000;
+            padding: 24px 16px; display: flex; flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+        .sidebar-logo { text-align: center; padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+        .sidebar-logo h1 { font-family: var(--font-quran); font-size: 28px; color: var(--gold-main); font-weight: 400; line-height: 1.4; }
+        .sidebar-logo p { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+        .nav-menu { list-style: none; flex: 1; }
+        .nav-item { margin-bottom: 4px; }
+        .nav-link {
+            display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+            border-radius: var(--radius-md); color: var(--text-secondary);
+            text-decoration: none; font-size: 15px; font-weight: 500;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .nav-link::before {
+            content: ''; position: absolute; right: 0; top: 0; width: 3px; height: 100%;
+            background: var(--gold-main); border-radius: var(--radius-full);
+            transform: scaleY(0); transition: transform 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active { background: rgba(212,175,55,0.08); color: var(--gold-light); }
+        .nav-link:hover::before, .nav-link.active::before { transform: scaleY(1); }
+        .nav-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .sidebar-footer { padding-top: 16px; border-top: 1px solid var(--border); text-align: center; }
+        .sidebar-footer p { font-size: 12px; color: var(--text-secondary); opacity: 0.6; }
+
+        .main-content { margin-right: 260px; min-height: 100vh; }
+
+        /* Header */
+        .page-header-section {
+            padding: 40px 40px 24px;
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--bg-main) 60%, var(--green-mid) 100%);
+            border-bottom: 1px solid var(--border);
+            position: relative; overflow: hidden;
+        }
+        .page-header-section::before {
+            content: ''; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(212,175,55,0.06) 0%, transparent 70%); border-radius: 50%;
+        }
+        .header-content { position: relative; z-index: 1; }
+        .header-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 16px; background: rgba(212,175,55,0.1);
+            border: 1px solid var(--border); border-radius: var(--radius-full);
+            font-size: 13px; color: var(--gold-light); margin-bottom: 16px;
+        }
+        .header-title { font-family: var(--font-quran); font-size: 36px; font-weight: 400; color: var(--text-primary); margin-bottom: 8px; }
+        .header-subtitle { font-size: 16px; color: var(--text-secondary); line-height: 1.7; }
+
+        /* Dashboard */
+        .dashboard { padding: 32px 40px 60px; }
+
+        /* Settings Section */
+        .settings-section { margin-bottom: 32px; }
+        .section-title {
+            font-size: 18px; font-weight: 700; color: var(--gold-light);
+            margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+            padding-bottom: 12px; border-bottom: 1px solid var(--border);
+        }
+        .section-title .icon {
+            width: 28px; height: 28px; background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+            border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;
+            font-size: 14px; color: var(--bg-main);
+        }
+
+        /* Setting Card */
+        .setting-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 20px; margin-bottom: 12px;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .setting-card:hover { border-color: rgba(212,175,55,0.35); box-shadow: var(--shadow-light); }
+        .setting-card::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 3px; height: 100%;
+            background: linear-gradient(180deg, var(--gold-main), var(--gold-dark)); border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .setting-card:hover::before { opacity: 1; }
+        .setting-card .setting-header {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+        }
+        .setting-card .setting-title { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+        .setting-card .setting-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative; width: 52px; height: 28px; flex-shrink: 0;
+        }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .toggle-slider {
+            position: absolute; cursor: pointer; inset: 0;
+            background: rgba(255,255,255,0.1); border-radius: var(--radius-full);
+            transition: all 0.3s ease; border: 1px solid var(--border);
+        }
+        .toggle-slider::before {
+            content: ''; position: absolute; height: 22px; width: 22px;
+            right: 2px; bottom: 2px; background: var(--text-secondary);
+            border-radius: 50%; transition: all 0.3s ease;
+        }
+        .toggle-switch input:checked + .toggle-slider { background: linear-gradient(135deg, var(--gold-main), var(--gold-dark)); border-color: var(--gold-main); }
+        .toggle-switch input:checked + .toggle-slider::before { transform: translateX(-24px); background: white; }
+
+        /* Slider */
+        .slider-control {
+            display: flex; align-items: center; gap: 16px; margin-top: 12px;
+        }
+        .slider-control input[type="range"] {
+            flex: 1; height: 6px; -webkit-appearance: none; appearance: none;
+            background: rgba(255,255,255,0.1); border-radius: var(--radius-full); outline: none;
+        }
+        .slider-control input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
+            background: var(--gold-main); cursor: pointer; box-shadow: 0 0 10px rgba(212,175,55,0.3);
+        }
+        .slider-control input[type="range"]::-moz-range-thumb {
+            width: 18px; height: 18px; border-radius: 50%; background: var(--gold-main);
+            cursor: pointer; border: none; box-shadow: 0 0 10px rgba(212,175,55,0.3);
+        }
+        .slider-value {
+            min-width: 48px; text-align: center; padding: 6px 12px;
+            background: rgba(212,175,55,0.1); border: 1px solid var(--border);
+            border-radius: var(--radius-sm); font-size: 14px; font-weight: 700;
+            color: var(--gold-main); flex-shrink: 0;
+        }
+
+        /* Select Dropdown */
+        .select-control { margin-top: 12px; }
+        .select-control select {
+            width: 100%; padding: 12px 16px; background: var(--bg-element);
+            border: 1px solid var(--border); border-radius: var(--radius-md);
+            color: var(--text-primary); font-family: var(--font-main); font-size: 14px;
+            cursor: pointer; outline: none; transition: all 0.3s ease;
+        }
+        .select-control select:hover, .select-control select:focus { border-color: var(--gold-main); }
+        .select-control select option { background: var(--bg-element); color: var(--text-primary); }
+
+        /* Button Group */
+        .btn-group {
+            display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap;
+        }
+        .btn {
+            display: flex; align-items: center; gap: 8px; padding: 12px 24px;
+            border-radius: var(--radius-full); font-family: var(--font-main);
+            font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+            border: none; position: relative; overflow: hidden;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+            color: var(--bg-main); box-shadow: 0 4px 15px rgba(212,175,55,0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 6px 20px rgba(212,175,55,0.4); }
+        .btn-primary:active { transform: scale(0.95); }
+        .btn-secondary {
+            background: var(--bg-element); color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { background: rgba(212,175,55,0.08); color: var(--gold-light); border-color: var(--gold-main); }
+        .btn-danger {
+            background: linear-gradient(135deg, #c0392b, #922b21);
+            color: white; box-shadow: 0 4px 15px rgba(192,57,43,0.3);
+        }
+        .btn-danger:hover { filter: brightness(1.1); transform: translateY(-2px); }
+        .btn-danger:active { transform: scale(0.95); }
+        .btn .icon { font-size: 16px; }
+
+        /* Danger Zone */
+        .danger-zone {
+            background: linear-gradient(135deg, rgba(192,57,43,0.05), rgba(146,43,33,0.05));
+            border: 1px solid rgba(192,57,43,0.2); border-radius: var(--radius-lg);
+            padding: 24px; margin-top: 32px;
+        }
+        .danger-zone .section-title { color: #e74c3c; border-bottom-color: rgba(192,57,43,0.2); }
+        .danger-zone .setting-card { background: rgba(192,57,43,0.03); border-color: rgba(192,57,43,0.15); }
+        .danger-zone .setting-card:hover { border-color: rgba(192,57,43,0.3); }
+        .danger-zone .setting-card::before { background: linear-gradient(180deg, #e74c3c, #c0392b); }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+            z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal-content {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+            padding: 32px; max-width: 480px; width: 100%; text-align: center;
+            animation: scaleIn 0.3s ease-out;
+        }
+        .modal-icon { font-size: 48px; margin-bottom: 16px; }
+        .modal-title { font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+        .modal-text { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 24px; }
+        .modal-actions { display: flex; gap: 12px; justify-content: center; }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed; bottom: 32px; left: 32px; z-index: 3000;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .toast {
+            display: flex; align-items: center; gap: 12px; padding: 14px 20px;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md);
+            box-shadow: var(--shadow-medium); color: var(--text-primary); font-size: 14px;
+            animation: slideIn 0.3s ease-out; transition: all 0.3s ease;
+        }
+        .toast.success { border-color: var(--green-light); }
+        .toast.error { border-color: #e74c3c; }
+        .toast-icon { font-size: 20px; }
+
+        /* Mobile */
+        .mobile-toggle { display: none; position: fixed; top: 16px; right: 16px; z-index: 1001; width: 44px; height: 44px; background: var(--bg-element); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--gold-main); font-size: 20px; cursor: pointer; align-items: center; justify-content: center; }
+        .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-element); border-top: 1px solid var(--border); padding: 8px 16px; z-index: 1000; justify-content: space-around; }
+        .bottom-nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 12px; color: var(--text-secondary); text-decoration: none; font-size: 11px; font-weight: 500; transition: all 0.2s ease; border-radius: var(--radius-sm); }
+        .bottom-nav-item .icon { font-size: 22px; }
+        .bottom-nav-item:hover, .bottom-nav-item.active { color: var(--gold-main); }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-right: 0; }
+            .mobile-toggle { display: flex; }
+            .bottom-nav { display: flex; }
+            .page-header-section { padding: 80px 20px 24px; }
+            .header-title { font-size: 28px; }
+            .dashboard { padding: 20px 16px 100px; }
+            .setting-card .setting-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .btn-group { flex-direction: column; }
+            .btn { width: 100%; justify-content: center; }
+            .modal-actions { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo fade-in">
+            <h1>مَقْرَأَةُ ارْتَقِ</h1>
+            <p>ارتقِ بتلاوتك وداوم على حفظك</p>
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item fade-up delay-1"><a href="index.html" class="nav-link"><span class="nav-icon">🏠</span><span>الرئيسية</span></a></li>
+                <li class="nav-item fade-up delay-2"><a href="surah.html" class="nav-link"><span class="nav-icon">📖</span><span>سورة البقرة</span></a></li>
+                <li class="nav-item fade-up delay-3"><a href="tasmee3.html" class="nav-link"><span class="nav-icon">🎤</span><span>التسميع</span></a></li>
+                <li class="nav-item fade-up delay-4"><a href="adhkar.html" class="nav-link"><span class="nav-icon">🤲</span><span>الأذكار</span></a></li>
+                <li class="nav-item fade-up delay-5"><a href="achievements.html" class="nav-link"><span class="nav-icon">🏆</span><span>الإنجازات</span></a></li>
+                <li class="nav-item fade-up delay-5"><a href="saved.html" class="nav-link"><span class="nav-icon">💾</span><span>المحفوظات</span></a></li>
+                <li class="nav-item fade-up delay-6"><a href="settings.html" class="nav-link active"><span class="nav-icon">⚙️</span><span>إعدادات</span></a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer"><p>مَقْرَأَةُ ارْتَقِ © 2026</p></div>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header-section">
+            <div class="header-content">
+                <div class="header-badge fade-in">⚙️ الإعدادات</div>
+                <h1 class="header-title fade-up delay-1">إعداداتي</h1>
+                <p class="header-subtitle fade-up delay-2">«وَأَمْرُهُمْ شُورَى بَيْنَهُمْ» — سورة الشورى: 38</p>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <!-- Data Management -->
+            <div class="settings-section fade-up delay-4">
+                <div class="section-title">
+                    <div class="icon">💾</div>
+                    <span>إدارة البيانات</span>
+                </div>
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <div>
+                            <div class="setting-title">تصدير البيانات</div>
+                            <div class="setting-desc">حفظ نسخة احتياطية من جميع بياناتك</div>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="exportData()">
+                            <span class="icon">📤</span>
+                            <span>تصدير البيانات</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <div>
+                            <div class="setting-title">استيراد البيانات</div>
+                            <div class="setting-desc">استعادة بياناتك من نسخة احتياطية</div>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="importData()">
+                            <span class="icon">📥</span>
+                            <span>استيراد البيانات</span>
+                        </button>
+                        <input type="file" id="importFile" style="display:none" accept=".json" onchange="handleImport(event)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="danger-zone fade-up delay-5">
+                <div class="section-title">
+                    <div class="icon" style="background:linear-gradient(135deg,#e74c3c,#c0392b); color:white;">⚠️</div>
+                    <span>منطقة الخطر</span>
+                </div>
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <div>
+                            <div class="setting-title">إعادة ضبط البيانات</div>
+                            <div class="setting-desc">حذف جميع البيانات وإعادة الموقع لحالته الافتراضية. لا يمكن التراجع عن هذا الإجراء!</div>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-danger" onclick="showResetModal()">
+                            <span class="icon">🗑️</span>
+                            <span>إعادة ضبط البيانات</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About -->
+            <div class="settings-section fade-up delay-5">
+                <div class="section-title">
+                    <div class="icon">ℹ️</div>
+                    <span>عن الموقع</span>
+                </div>
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <div>
+                            <div class="setting-title">مَقْرَأَةُ ارْتَقِ</div>
+                            <div class="setting-desc">منصة قرآنية احترافية لحفظ ومراجعة سورة البقرة</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:12px; font-size:13px; color:var(--text-secondary); line-height:1.8;">
+                        <div>الإصدار: 1.0.0</div>
+                        <div>© 2026 مَقْرَأَةُ ارْتَقِ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span>الرئيسية</span></a>
+        <a href="surah.html" class="bottom-nav-item"><span class="icon">📖</span><span>البقرة</span></a>
+        <a href="tasmee3.html" class="bottom-nav-item"><span class="icon">🎤</span><span>تسميع</span></a>
+        <a href="adhkar.html" class="bottom-nav-item"><span class="icon">🤲</span><span>أذكار</span></a>
+        <a href="settings.html" class="bottom-nav-item active"><span class="icon">⚙️</span><span>إعدادات</span></a>
+    </nav>
+
+    <!-- Reset Modal -->
+    <div class="modal-overlay" id="resetModal">
+        <div class="modal-content">
+            <div class="modal-icon">⚠️</div>
+            <div class="modal-title">تأكيد إعادة الضبط</div>
+            <div class="modal-text">هل أنت متأكد من حذف جميع بياناتك؟<br>سيتم حذف:<br>• تقدم الحفظ<br>• التسميعات<br>• الملاحظات<br>• المفضلة<br>• الإنجازات<br>• الأذكار<br><br>لا يمكن التراجع عن هذا الإجراء!</div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="hideResetModal()">
+                    <span class="icon">✕</span>
+                    <span>إلغاء</span>
+                </button>
+                <button class="btn btn-danger" onclick="confirmReset()">
+                    <span class="icon">🗑️</span>
+                    <span>نعم، احذف الكل</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // ==================== SETTINGS STATE ====================
+        let settings = {
+            darkMode: true,
+            fontSize: 100,
+            fontFamily: 'Amiri Quran'
+        };
+
+        // ==================== INIT ====================
+        function init() {
+            loadSettings();
+            applySettings();
+        }
+
+        function loadSettings() {
+            if (window.Artaqi) {
+                const saved = Artaqi.DataManager.get('settings', null);
+                if (saved) {
+                    settings = { ...settings, ...saved };
+                }
+            }
+        }
+
+        function saveSettings() {
+            if (window.Artaqi) {
+                Artaqi.DataManager.set('settings', settings);
+            }
+            showToast('تم حفظ الإعدادات', '✓', 'success');
+        }
+        function applySettings() {
+            // Apply font size to all pages
+            document.documentElement.style.setProperty('--font-size-multiplier', settings.fontSize / 100);
+        }
+
+        // ==================== APPEARANCE ====================
+// غيّل الدالة دي:
+
+        // ==================== FONT ====================
+        function updateFontSize(value) {
+            settings.fontSize = parseInt(value);
+            document.getElementById('fontSizeValue').textContent = value + '%';
+            saveSettings();
+        }
+
+        function updateFontFamily(value) {
+            settings.fontFamily = value;
+            saveSettings();
+            showToast('تم تغيير الخط إلى ' + value, '✓', 'success');
+        }
+
+        // ==================== DATA MANAGEMENT ====================
+        function exportData() {
+            if (!window.Artaqi) {
+                showToast('لا يمكن الوصول إلى البيانات', '⚠️', 'error');
+                return;
+            }
+
+            const data = {
+                version: '1.0.0',
+                exportDate: new Date().toISOString(),
+                settings: settings,
+                tasmee3Data: Artaqi.DataManager.get('tasmee3Data', []),
+                adhkarProgress: Artaqi.DataManager.get('adhkarProgress', {}),
+                favorites: Artaqi.DataManager.get('favorites', []),
+                notes: Artaqi.DataManager.get('notes', []),
+                readingHistory: Artaqi.DataManager.get('readingHistory', []),
+                streakData: Artaqi.DataManager.get('streakData', { current: 0 })
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'maqraa-artaqi-backup-' + new Date().toISOString().split('T')[0] + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('تم تصدير البيانات بنجاح', '✓', 'success');
+        }
+
+        function importData() {
+            document.getElementById('importFile').click();
+        }
+
+        function handleImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.version && data.settings) {
+                        if (window.Artaqi) {
+                            if (data.settings) Artaqi.DataManager.set('settings', data.settings);
+                            if (data.tasmee3Data) Artaqi.DataManager.set('tasmee3Data', data.tasmee3Data);
+                            if (data.adhkarProgress) Artaqi.DataManager.set('adhkarProgress', data.adhkarProgress);
+                            if (data.favorites) Artaqi.DataManager.set('favorites', data.favorites);
+                            if (data.notes) Artaqi.DataManager.set('notes', data.notes);
+                            if (data.readingHistory) Artaqi.DataManager.set('readingHistory', data.readingHistory);
+                            if (data.streakData) Artaqi.DataManager.set('streakData', data.streakData);
+                        }
+
+                        loadSettings();
+                        showToast('تم استيراد البيانات بنجاح', '✓', 'success');
+                    } else {
+                        showToast('ملف غير صالح', '⚠️', 'error');
+                    }
+                } catch (err) {
+                    showToast('خطأ في قراءة الملف', '⚠️', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // ==================== RESET ====================
+        function showResetModal() {
+            document.getElementById('resetModal').classList.add('show');
+        }
+
+        function hideResetModal() {
+            document.getElementById('resetModal').classList.remove('show');
+        }
+
+        function confirmReset() {
+            if (!window.Artaqi) {
+                showToast('لا يمكن الوصول إلى البيانات', '⚠️', 'error');
+                return;
+            }
+
+            // Clear all data
+            Artaqi.DataManager.set('tasmee3Data', []);
+            Artaqi.DataManager.set('adhkarProgress', {});
+            Artaqi.DataManager.set('favorites', []);
+            Artaqi.DataManager.set('notes', []);
+            Artaqi.DataManager.set('readingHistory', []);
+            Artaqi.DataManager.set('streakData', { current: 0, lastDate: null });
+            Artaqi.DataManager.set('settings', {
+                darkMode: true,
+                fontSize: 100,
+                fontFamily: 'Amiri Quran'
+            });
+
+            // Reset UI
+            settings = {
+                darkMode: true,
+                fontSize: 100,
+                fontFamily: 'Amiri Quran'
+            };
+            updateUI();
+
+            hideResetModal();
+            showToast('تم إعادة ضبط جميع البيانات', '🗑️', 'success');
+        }
+
+        // ==================== TOAST ====================
+        function showToast(message, icon, type) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast ' + type;
+            toast.innerHTML = '<span class="toast-icon">' + icon + '</span><span>' + message + '</span>';
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-20px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ==================== SIDEBAR ====================
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.Artaqi) {
+                init();
+            } else {
+                setTimeout(function() {
+                    if (window.Artaqi) {
+                        init();
+                    }
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>

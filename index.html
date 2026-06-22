@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مَقْرَأَةُ ارْتَقِ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;700;900&family=Amiri+Quran&display=swap" rel="stylesheet">
+    <style>
+        
+        :root {
+            --green-dark: #032F27;
+            --green-mid: #0C4D40;
+            --green-light: #1E6A59;
+            --gold-main: #D4AF37;
+            --gold-light: #E6C75A;
+            --gold-dark: #B08A22;
+            --bg-main: #001B17;
+            --bg-element: #072D25;
+            --bg-card: #0A3A30;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B8C1BD;
+            --border: rgba(212,175,55,.20);
+            --shadow-light: 0 4px 10px rgba(0,0,0,.15);
+            --shadow-medium: 0 8px 20px rgba(0,0,0,.25);
+            --shadow-strong: 0 15px 35px rgba(0,0,0,.35);
+            --font-main: 'Cairo', sans-serif;
+            --font-quran: 'Amiri Quran', serif;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 999px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--green-mid);
+            border-radius: var(--radius-full);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes counterUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        .fade-up { animation: fadeUp 0.6s ease-out forwards; opacity: 0; }
+        .slide-up { animation: slideUp 0.7s ease-out forwards; opacity: 0; }
+        .scale-in { animation: scaleIn 0.5s ease-out forwards; opacity: 0; }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background: linear-gradient(180deg, var(--bg-element) 0%, var(--green-dark) 100%);
+            border-left: 1px solid var(--border);
+            z-index: 1000;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-logo {
+            text-align: center;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-logo h1 {
+            font-family: var(--font-quran);
+            font-size: 28px;
+            color: var(--gold-main);
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .sidebar-logo p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            flex: 1;
+        }
+
+        .nav-item {
+            margin-bottom: 4px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--gold-main);
+            border-radius: var(--radius-full);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(212,175,55,0.08);
+            color: var(--gold-light);
+        }
+
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            transform: scaleY(1);
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .sidebar-footer {
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .sidebar-footer p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-right: 260px;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 60px 40px 50px;
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--bg-main) 50%, var(--green-mid) 100%);
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(30,106,89,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(212,175,55,0.12);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold-main);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .hero h2 {
+            font-family: var(--font-quran);
+            font-size: 48px;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .hero h2 span {
+            color: var(--gold-main);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 500px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .hero-stat .number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gold-main);
+            line-height: 1;
+        }
+
+        .hero-stat .label {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Decorative Islamic Pattern */
+        .islamic-pattern {
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            width: 200px;
+            height: 200px;
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .islamic-pattern svg {
+            width: 100%;
+            height: 100%;
+            animation: rotate 60s linear infinite;
+        }
+
+        /* Dashboard Grid */
+        .dashboard {
+            padding: 32px 40px 60px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: var(--bg-main);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-medium);
+            border-color: rgba(212,175,55,0.35);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--gold-light);
+            box-shadow: var(--shadow-light);
+        }
+
+        .card-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .card-value .unit {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-right: 4px;
+        }
+
+        .card-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .card-progress {
+            margin-top: 16px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.06);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-main), var(--gold-light));
+            border-radius: var(--radius-full);
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .progress-label .percent {
+            color: var(--gold-main);
+            font-weight: 600;
+        }
+
+        /* Circular Progress */
+        .circular-progress-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .circular-progress {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .circular-progress svg {
+            transform: rotate(-90deg);
+            width: 100%;
+            height: 100%;
+        }
+
+        .circular-progress .track {
+            fill: none;
+            stroke: rgba(255,255,255,0.06);
+            stroke-width: 8;
+        }
+
+        .circular-progress .fill {
+            fill: none;
+            stroke: url(#goldGradient);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+            transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .circular-progress .value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--gold-main);
+        }
+
+        .circular-info {
+            flex: 1;
+        }
+
+        .circular-info .title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .circular-info .subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+            border-color: var(--gold-main);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        .action-btn .icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--bg-main);
+            flex-shrink: 0;
+        }
+
+        /* Activity Section */
+        .activity-list {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-element);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .activity-info {
+            flex: 1;
+        }
+
+        .activity-info .title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .activity-info .time {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .activity-status {
+            padding: 6px 12px;
+            background: rgba(30,106,89,0.2);
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--green-light);
+        }
+
+        .activity-status.completed {
+            background: rgba(212,175,55,0.12);
+            color: var(--gold-main);
+        }
+
+        /* Streak Badge */
+        .streak-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold-main));
+            border-radius: var(--radius-full);
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--bg-main);
+            box-shadow: var(--shadow-light);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .streak-badge .fire {
+            font-size: 20px;
+        }
+
+        /* Bottom Nav (Mobile) */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-element);
+            border-top: 1px solid var(--border);
+            padding: 8px 16px;
+            z-index: 1000;
+            justify-content: space-around;
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-radius: var(--radius-sm);
+        }
+
+        .bottom-nav-item .icon {
+            font-size: 22px;
+        }
+
+        .bottom-nav-item:hover,
+        .bottom-nav-item.active {
+            color: var(--gold-main);
+        }
+
+        /* Mobile Toggle */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 1001;
+            width: 44px;
+            height: 44px;
+            background: var(--bg-element);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--gold-main);
+            font-size: 20px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Two Column Layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-right: 0;
+            }
+            .mobile-toggle {
+                display: flex;
+            }
+            .bottom-nav {
+                display: flex;
+            }
+            .hero {
+                padding: 80px 20px 40px;
+            }
+            .hero h2 {
+                font-size: 32px;
+            }
+            .dashboard {
+                padding: 20px 16px 100px;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-stats {
+                gap: 20px;
+            }
+            .hero-stat .number {
+                font-size: 24px;
+            }
+        }
+
+        /* SVG Defs for gradients */
+        .svg-defs {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SVG Gradients -->
+    <svg class="svg-defs">
+        <defs>
+            <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#B08A22"/>
+                <stop offset="50%" style="stop-color:#D4AF37"/>
+                <stop offset="100%" style="stop-color:#E6C75A"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo fade-in">
+            <h1>مَقْرَأَةُ ارْتَقِ</h1>
+            <p>ارتقِ بتلاوتك وداوم على حفظك</p>
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item fade-up delay-1">
+                    <a href="index.html" class="nav-link active">
+                        <span class="nav-icon">🏠</span>
+                        <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li class="nav-item fade-up delay-2">
+                    <a href="surah.html" class="nav-link">
+                        <span class="nav-icon">📖</span>
+                        <span>سورة البقرة</span>
+                    </a>
+                </li>
+                <li class="nav-item fade-up delay-3">
+                    <a href="tasmee3.html" class="nav-link">
+                        <span class="nav-icon">🎤</span>
+                        <span>التسميع</span>
+                    </a>
+                </li>
+                <li class="nav-item fade-up delay-4">
+                    <a href="adhkar.html" class="nav-link">
+                        <span class="nav-icon">🤲</span>
+                        <span>الأذكار</span>
+                    </a>
+                </li>
+                <li class="nav-item fade-up delay-5">
+                    <a href="achievements.html" class="nav-link">
+                        <span class="nav-icon">🏆</span>
+                        <span>الإنجازات</span>
+                    </a>
+                </li>
+                <li class="nav-item fade-up delay-5">
+                    <a href="saved.html" class="nav-link">
+                        <span class="nav-icon">💾</span>
+                        <span>المحفوظات</span>
+                    </a>
+                </li>
+                <li class="nav-item fade-up delay-6">
+                    <a href="settings.html" class="nav-link">
+                        <span class="nav-icon">⚙️</span>
+                        <span>الإعدادات</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <p>مَقْرَأَةُ ارْتَقِ © 2026</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="islamic-pattern">
+                <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="100" cy="100" r="70" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="100" cy="100" r="50" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="100" cy="100" r="30" stroke="currentColor" stroke-width="1"/>
+                    <line x1="100" y1="10" x2="100" y2="190" stroke="currentColor" stroke-width="1"/>
+                    <line x1="10" y1="100" x2="190" y2="100" stroke="currentColor" stroke-width="1"/>
+                    <line x1="30" y1="30" x2="170" y2="170" stroke="currentColor" stroke-width="1"/>
+                    <line x1="170" y1="30" x2="30" y2="170" stroke="currentColor" stroke-width="1"/>
+                </svg>
+            </div>
+            <div class="hero-content">
+                <div class="hero-badge fade-in">
+                    <span class="dot"></span>
+                    <span>مرحباً بك في رحلتك القرآنية</span>
+                </div>
+                <h2 class="fade-up delay-1">مَقْرَأَةُ <span>ارْتَقِ</span></h2>
+                <p class="fade-up delay-2">منصة قرآنية احترافية متخصصة في حفظ ومراجعة سورة البقرة، تجمع بين التلاوة والحفظ والتسميع والتفسير والتدبر</p>
+                <div class="hero-stats fade-up delay-3">
+                    <div class="hero-stat">
+                        <span class="number" id="heroFaces">0</span>
+                        <span class="label">وجه منجز</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="number" id="heroTasmee3">0</span>
+                        <span class="label">تسميعة</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="number" id="heroStreak">0</span>
+                        <span class="label">يوم مداومة</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard -->
+        <div class="dashboard">
+            <!-- Quick Actions -->
+            <div class="quick-actions fade-up delay-2">
+                <a href="surah.html" class="action-btn">
+                    <span class="icon">📖</span>
+                    <span>قراءة سورة البقرة</span>
+                </a>
+                <a href="tasmee3.html" class="action-btn">
+                    <span class="icon">🎤</span>
+                    <span>تسميع جديد</span>
+                </a>
+                <a href="adhkar.html" class="action-btn">
+                    <span class="icon">🤲</span>
+                    <span>أذكار اليوم</span>
+                </a>
+                <a href="achievements.html" class="action-btn">
+                    <span class="icon">🏆</span>
+                    <span>إنجازاتي</span>
+                </a>
+            </div>
+
+            <!-- Stats Cards -->
+            <h3 class="section-title fade-up delay-3">
+                <span class="icon">📊</span>
+                إحصائياتي
+            </h3>
+            <div class="cards-grid fade-up delay-3">
+                <!-- Memorization Progress -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">نسبة حفظ سورة البقرة</div>
+                        </div>
+                        <div class="card-icon">📖</div>
+                    </div>
+                    <div class="circular-progress-wrapper">
+                        <div class="circular-progress">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="track" cx="50" cy="50" r="45"/>
+                                <circle class="fill" id="memorizationCircle" cx="50" cy="50" r="45"/>
+                            </svg>
+                            <div class="value" id="memorizationPercent">0%</div>
+                        </div>
+                        <div class="circular-info">
+                            <div class="title" id="memorizationTitle">0 من 48 وجهاً</div>
+                            <div class="subtitle" id="memorizationSubtitle">ابدأ رحلتك في حفظ سورة البقرة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Tasks -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">المهام اليومية</div>
+                        </div>
+                        <div class="card-icon">✅</div>
+                    </div>
+                    <div class="card-value" id="tasksValue">0 <span class="unit">/ 3</span></div>
+                    <div class="card-subtitle" id="tasksSubtitle">مهمة منجزة من 3 مهام</div>
+                    <div class="card-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="tasksProgress" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-label">
+                            <span>التقدم</span>
+                            <span class="percent" id="tasksPercent">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tasmee3 Summary -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">ملخص التسميع</div>
+                        </div>
+                        <div class="card-icon">🎤</div>
+                    </div>
+                    <div class="card-value" id="tasmee3Value">0</div>
+                    <div class="card-subtitle" id="tasmee3Subtitle">تسميعة إجمالية</div>
+                    <div class="card-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="tasmee3Progress" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-label">
+                            <span>نسبة الإنجاز</span>
+                            <span class="percent" id="tasmee3Percent">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Adhkar Summary -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">الأذكار المكتملة</div>
+                        </div>
+                        <div class="card-icon">🤲</div>
+                    </div>
+                    <div class="card-value" id="adhkarValue">0</div>
+                    <div class="card-subtitle" id="adhkarSubtitle">ذكر مكتمل</div>
+                    <div class="card-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="adhkarProgress" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-label">
+                            <span>التقدم اليومي</span>
+                            <span class="percent" id="adhkarPercent">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Streak -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">أيام المداومة</div>
+                        </div>
+                        <div class="card-icon">🔥</div>
+                    </div>
+                    <div style="margin-top: 8px;">
+                        <span class="streak-badge" id="streakBadge">
+                            <span class="fire">🔥</span>
+                            <span id="streakText">0 يوم</span>
+                        </span>
+                    </div>
+                    <div class="card-subtitle" id="streakSubtitle" style="margin-top: 16px;">ابدأ مداومتك اليوم!</div>
+                </div>
+
+                <!-- Last Activity -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">آخر نشاط</div>
+                        </div>
+                        <div class="card-icon">⏱️</div>
+                    </div>
+                    <div class="card-value" id="lastActivityValue" style="font-size: 22px; margin-top: 8px;">لا يوجد</div>
+                    <div class="card-subtitle" id="lastActivityTime">سجل نشاطك الأول</div>
+                </div>
+            </div>
+
+            <!-- Two Column Section -->
+            <div class="two-col">
+                <!-- Recent Activity -->
+                <div class="fade-up delay-4">
+                    <h3 class="section-title">
+                        <span class="icon">📋</span>
+                        آخر النشاطات
+                    </h3>
+                    <div class="activity-list" id="activityList">
+                        <div class="activity-item" id="activityEmpty">
+                            <div class="activity-icon">📖</div>
+                            <div class="activity-info">
+                                <div class="title">لم يبدأ بعد</div>
+                                <div class="time">ابدأ قراءة سورة البقرة</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saved Items -->
+                <div class="fade-up delay-5">
+                    <h3 class="section-title">
+                        <span class="icon">💾</span>
+                        المحفوظات
+                    </h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">⭐</div>
+                            <div class="activity-info">
+                                <div class="title">المفضلة</div>
+                                <div class="time" id="favoritesCount">0 آية مفضلة</div>
+                            </div>
+                            <div class="activity-status" id="favoritesStatus">0</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">📝</div>
+                            <div class="activity-info">
+                                <div class="title">الملاحظات</div>
+                                <div class="time" id="notesCountText">0 ملاحظة</div>
+                            </div>
+                            <div class="activity-status" id="notesStatus">0</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">📌</div>
+                            <div class="activity-info">
+                                <div class="title">آخر موضع قراءة</div>
+                                <div class="time" id="lastReadText">غير محدد</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="bottom-nav-item active">
+            <span class="icon">🏠</span>
+            <span>الرئيسية</span>
+        </a>
+        <a href="surah.html" class="bottom-nav-item">
+            <span class="icon">📖</span>
+            <span>البقرة</span>
+        </a>
+        <a href="tasmee3.html" class="bottom-nav-item">
+            <span class="icon">🎤</span>
+            <span>تسميع</span>
+        </a>
+        <a href="adhkar.html" class="bottom-nav-item">
+            <span class="icon">🤲</span>
+            <span>أذكار</span>
+        </a>
+        <a href="settings.html" class="bottom-nav-item">
+            <span class="icon">⚙️</span>
+            <span>إعدادات</span>
+        </a>
+    </nav>
+
+    <!-- Load main.js first, then page-specific script -->
+    <script src="js/main.js"></script>
+    <script>
+        // ==================== SIDEBAR ====================
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        // ==================== UPDATE ALL CARDS ====================
+        function updateAllCards() {
+            if (!window.Artaqi) return;
+
+            const stats = Artaqi.StatsEngine.getAll();
+            const faces = Artaqi.Tasmee3Manager.getAllFaces();
+            const history = Artaqi.Tasmee3Manager.getHistory(5);
+            const adhkarProgress = Artaqi.AdhkarManager.getTodayProgress();
+
+            // --- Hero Stats ---
+            document.getElementById('heroFaces').textContent = stats.completedFaces;
+            document.getElementById('heroTasmee3').textContent = stats.totalTasmee3;
+            document.getElementById('heroStreak').textContent = stats.streakDays;
+
+            // --- Memorization Card ---
+            document.getElementById('memorizationPercent').textContent = stats.memorizationPercent + '%';
+            document.getElementById('memorizationTitle').textContent = stats.completedFaces + ' من 48 وجهاً';
+
+            if (stats.memorizationPercent === 0) {
+                document.getElementById('memorizationSubtitle').textContent = 'ابدأ رحلتك في حفظ سورة البقرة';
+            } else if (stats.memorizationPercent < 50) {
+                document.getElementById('memorizationSubtitle').textContent = 'أنت في الطريق، استمر!';
+            } else if (stats.memorizationPercent < 100) {
+                document.getElementById('memorizationSubtitle').textContent = 'أكثر من النصف، بارك الله فيك!';
+            } else {
+                document.getElementById('memorizationSubtitle').textContent = 'مبارك! حفظت سورة البقرة كاملة';
+            }
+
+            // Circular progress
+            const circle = document.getElementById('memorizationCircle');
+            const circumference = 2 * Math.PI * 45;
+            circle.style.strokeDashoffset = circumference - (stats.memorizationPercent / 100) * circumference;
+
+            // --- Daily Tasks Card ---
+            const tasks = stats.dailyTasks || { completed: 0, total: 3 };
+            document.getElementById('tasksValue').innerHTML = tasks.completed + ' <span class="unit">/ ' + tasks.total + '</span>';
+            document.getElementById('tasksSubtitle').textContent = tasks.completed === 1 ? 'مهمة منجزة من 3 مهام' : 'مهمات منجزة من 3 مهام';
+            const tasksPercent = Math.round((tasks.completed / tasks.total) * 100);
+            document.getElementById('tasksProgress').style.width = tasksPercent + '%';
+            document.getElementById('tasksPercent').textContent = tasksPercent + '%';
+
+            // --- Tasmee3 Card ---
+            document.getElementById('tasmee3Value').textContent = stats.totalTasmee3;
+            document.getElementById('tasmee3Subtitle').textContent = stats.totalTasmee3 === 1 ? 'تسميعة إجمالية' : 'تسميعة إجمالية';
+            const tasmee3Percent = Math.min(Math.round((stats.completedFaces / 48) * 100), 100);
+            document.getElementById('tasmee3Progress').style.width = tasmee3Percent + '%';
+            document.getElementById('tasmee3Percent').textContent = tasmee3Percent + '%';
+
+            // --- Adhkar Card ---
+            document.getElementById('adhkarValue').textContent = adhkarProgress.completed;
+            document.getElementById('adhkarSubtitle').textContent = adhkarProgress.completed === 1 ? 'ذكر مكتمل' : 'أذكار مكتملة';
+            document.getElementById('adhkarProgress').style.width = adhkarProgress.percent + '%';
+            document.getElementById('adhkarPercent').textContent = adhkarProgress.percent + '%';
+
+            // --- Streak Card ---
+            document.getElementById('streakText').textContent = stats.streakDays + ' يوم';
+            if (stats.streakDays === 0) {
+                document.getElementById('streakSubtitle').textContent = 'ابدأ مداومتك اليوم!';
+            } else if (stats.streakDays < 7) {
+                document.getElementById('streakSubtitle').textContent = 'استمر، أنت على الطريق!';
+            } else if (stats.streakDays < 30) {
+                document.getElementById('streakSubtitle').textContent = 'مداومة رائعة، بارك الله فيك!';
+            } else {
+                document.getElementById('streakSubtitle').textContent = 'مداومة استثنائية! 🔥';
+            }
+
+            // --- Last Activity Card ---
+            if (stats.lastActivity) {
+                const activityLabels = {
+                    tasmee3: 'تسميع جديد',
+                    extra_tasmee3: 'تسميع إضافي',
+                    tasmee3_remove: 'حذف تسميع',
+                    adhkar: 'أذكار',
+                    favorite: 'إضافة مفضلة',
+                    note: 'إضافة ملاحظة',
+                    read: 'قراءة'
+                };
+                const label = activityLabels[stats.lastActivity.type] || stats.lastActivity.type;
+                document.getElementById('lastActivityValue').textContent = label;
+                document.getElementById('lastActivityValue').style.fontSize = '18px';
+                const date = new Date(stats.lastActivity.date);
+                document.getElementById('lastActivityTime').textContent = date.toLocaleDateString('ar-SA') + ' ' + date.toLocaleTimeString('ar-SA', {hour:'2-digit', minute:'2-digit'});
+            } else {
+                document.getElementById('lastActivityValue').textContent = 'لا يوجد';
+                document.getElementById('lastActivityValue').style.fontSize = '22px';
+                document.getElementById('lastActivityTime').textContent = 'سجل نشاطك الأول';
+            }
+
+            // --- Recent Activity List ---
+            const activityList = document.getElementById('activityList');
+            if (history.length > 0) {
+                const typeLabels = { new: 'تسميع جديد', review: 'مراجعة', extra: 'تسميع إضافي' };
+                const typeIcons = { new: '✨', review: '🔄', extra: '⭐' };
+                activityList.innerHTML = history.slice(0, 3).map(entry => {
+                    const date = new Date(entry.date);
+                    return `
+                        <div class="activity-item">
+                            <div class="activity-icon">${typeIcons[entry.type] || '🎤'}</div>
+                            <div class="activity-info">
+                                <div class="title">${typeLabels[entry.type] || 'تسميع'} — الوجه ${entry.face}</div>
+                                <div class="time">${date.toLocaleDateString('ar-SA')} ${date.toLocaleTimeString('ar-SA', {hour:'2-digit', minute:'2-digit'})}</div>
+                            </div>
+                            <div class="activity-status completed">${typeLabels[entry.type] || 'تسميع'}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // --- Saved Items ---
+            document.getElementById('favoritesCount').textContent = stats.favoritesCount + ' ' + (stats.favoritesCount === 1 ? 'آية مفضلة' : 'آيات مفضلة');
+            document.getElementById('favoritesStatus').textContent = stats.favoritesCount;
+            document.getElementById('notesCountText').textContent = stats.notesCount + ' ' + (stats.notesCount === 1 ? 'ملاحظة' : 'ملاحظات');
+            document.getElementById('notesStatus').textContent = stats.notesCount;
+
+            if (stats.lastReadPosition) {
+                document.getElementById('lastReadText').textContent = 'صفحة ' + stats.lastReadPosition.page + ' — ' + stats.lastReadPosition.surah;
+            } else {
+                document.getElementById('lastReadText').textContent = 'غير محدد';
+            }
+        }
+
+        // ==================== SYNC: Listen to changes from other pages ====================
+        function setupSync() {
+            if (!window.Artaqi) return;
+
+            // Subscribe to key changes that affect the dashboard
+            const keysToWatch = [
+                'memorizationPercent', 'completedFaces', 'totalTasmee3',
+                'completedAdhkar', 'streakDays', 'lastActivity',
+                'lastReadPosition', 'favoritesCount', 'notesCount'
+            ];
+
+            keysToWatch.forEach(key => {
+                Artaqi.SyncManager.subscribe(key, function() {
+                    updateAllCards();
+                });
+            });
+
+            // Also listen to tasmee3History changes
+            Artaqi.SyncManager.subscribe('tasmee3History', function() {
+                updateAllCards();
+            });
+        }
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Wait for main.js to load
+            if (window.Artaqi) {
+                updateAllCards();
+                setupSync();
+            } else {
+                // Retry after a short delay
+                setTimeout(function() {
+                    if (window.Artaqi) {
+                        updateAllCards();
+                        setupSync();
+                    }
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>

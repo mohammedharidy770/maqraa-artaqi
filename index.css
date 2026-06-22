@@ -1,0 +1,178 @@
+/* =====================================================
+   مَقْرَأَةُ ارْتَقِ - Home Page Styles
+   ===================================================== */
+
+/* Card entrance animations with stagger */
+.dashboard-card:nth-child(1) { animation-delay: 0.05s; }
+.dashboard-card:nth-child(2) { animation-delay: 0.1s; }
+.dashboard-card:nth-child(3) { animation-delay: 0.15s; }
+.dashboard-card:nth-child(4) { animation-delay: 0.2s; }
+.dashboard-card:nth-child(5) { animation-delay: 0.25s; }
+.dashboard-card:nth-child(6) { animation-delay: 0.3s; }
+.dashboard-card:nth-child(7) { animation-delay: 0.35s; }
+.dashboard-card:nth-child(8) { animation-delay: 0.4s; }
+
+/* Hero entrance */
+.hero-section {
+  animation: fadeUp var(--duration-slow) var(--ease-default) forwards;
+}
+
+/* Progress ring gradient */
+.progress-ring-fill {
+  stroke: url(#progressGradient);
+}
+
+/* Stats counter animation */
+.stat-value {
+  transition: all var(--duration-fast);
+}
+
+.stat-item:hover .stat-value {
+  color: var(--color-gold-main);
+  transform: scale(1.05);
+}
+
+/* Task hover effect */
+.task-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.task-item::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--color-gold-main);
+  transform: scaleY(0);
+  transition: transform var(--duration-fast) var(--ease-default);
+}
+
+.task-item:hover::before {
+  transform: scaleY(1);
+}
+
+/* Azkar item hover */
+.azkar-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.azkar-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.1), transparent);
+  transition: width var(--duration-fast) var(--ease-default);
+}
+
+.azkar-item:hover::after {
+  width: 100%;
+}
+
+/* Activity timeline effect */
+.activity-list {
+  position: relative;
+}
+
+.activity-list::before {
+  content: '';
+  position: absolute;
+  right: 19px;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--color-gold-main), transparent);
+  opacity: 0.3;
+}
+
+.activity-item {
+  position: relative;
+  z-index: 1;
+}
+
+/* Streak day hover */
+.streak-day:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+/* Quick action hover glow */
+.quick-action:hover .quick-action-icon {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.4));
+}
+
+.quick-action-icon {
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+/* Hero stats pulse on load */
+.hero-stat-value {
+  animation: numberPop 0.5s var(--ease-bounce) forwards;
+  animation-delay: 0.5s;
+  opacity: 0;
+}
+
+.hero-stat:nth-child(1) .hero-stat-value { animation-delay: 0.5s; }
+.hero-stat:nth-child(3) .hero-stat-value { animation-delay: 0.7s; }
+.hero-stat:nth-child(5) .hero-stat-value { animation-delay: 0.9s; }
+
+/* Progress circle glow */
+.progress-circle {
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.2));
+}
+
+/* Card hover border glow */
+.dashboard-card:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+/* Tasme3 current face glow */
+.tasme3-current {
+  position: relative;
+}
+
+.tasme3-current::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-medium);
+  background: linear-gradient(135deg, var(--color-gold-main), transparent, var(--color-gold-dark));
+  z-index: -1;
+  opacity: 0.3;
+}
+
+/* Streak message shimmer */
+.streak-message {
+  position: relative;
+  overflow: hidden;
+}
+
+.streak-message::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  animation: badgeShine 3s infinite;
+}
+
+/* Responsive adjustments for home page */
+@media (max-width: 768px) {
+  .hero-logo {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .hero-icon {
+    margin-bottom: var(--space-md);
+  }
+}

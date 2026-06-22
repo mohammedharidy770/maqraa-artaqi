@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإنجازات — مَقْرَأَةُ ارْتَقِ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;700;900&family=Amiri+Quran&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-dark: #032F27;
+            --green-mid: #0C4D40;
+            --green-light: #1E6A59;
+            --gold-main: #D4AF37;
+            --gold-light: #E6C75A;
+            --gold-dark: #B08A22;
+            --bg-main: #001B17;
+            --bg-element: #072D25;
+            --bg-card: #0A3A30;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B8C1BD;
+            --border: rgba(212,175,55,0.20);
+            --shadow-light: 0 4px 10px rgba(0,0,0,0.15);
+            --shadow-medium: 0 8px 20px rgba(0,0,0,0.25);
+            --shadow-strong: 0 15px 35px rgba(0,0,0,0.35);
+            --font-main: 'Cairo', sans-serif;
+            --font-quran: 'Amiri Quran', serif;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 999px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: var(--radius-full); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        @keyframes glow { 0%, 100% { box-shadow: 0 0 5px rgba(212,175,55,0.3); } 50% { box-shadow: 0 0 20px rgba(212,175,55,0.6); } }
+        @keyframes badgeUnlock { 0% { transform: scale(0) rotate(-10deg); opacity: 0; } 50% { transform: scale(1.2) rotate(5deg); } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+        @keyframes lockShake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        .fade-up { animation: fadeUp 0.6s ease-out forwards; opacity: 0; }
+        .scale-in { animation: scaleIn 0.5s ease-out forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed; right: 0; top: 0; width: 260px; height: 100vh;
+            background: linear-gradient(180deg, var(--bg-element) 0%, var(--green-dark) 100%);
+            border-left: 1px solid var(--border); z-index: 1000;
+            padding: 24px 16px; display: flex; flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+        .sidebar-logo { text-align: center; padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+        .sidebar-logo h1 { font-family: var(--font-quran); font-size: 28px; color: var(--gold-main); font-weight: 400; line-height: 1.4; }
+        .sidebar-logo p { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+        .nav-menu { list-style: none; flex: 1; }
+        .nav-item { margin-bottom: 4px; }
+        .nav-link {
+            display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+            border-radius: var(--radius-md); color: var(--text-secondary);
+            text-decoration: none; font-size: 15px; font-weight: 500;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .nav-link::before {
+            content: ''; position: absolute; right: 0; top: 0; width: 3px; height: 100%;
+            background: var(--gold-main); border-radius: var(--radius-full);
+            transform: scaleY(0); transition: transform 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active { background: rgba(212,175,55,0.08); color: var(--gold-light); }
+        .nav-link:hover::before, .nav-link.active::before { transform: scaleY(1); }
+        .nav-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .sidebar-footer { padding-top: 16px; border-top: 1px solid var(--border); text-align: center; }
+        .sidebar-footer p { font-size: 12px; color: var(--text-secondary); opacity: 0.6; }
+
+        .main-content { margin-right: 260px; min-height: 100vh; }
+
+        /* Header */
+        .page-header-section {
+            padding: 40px 40px 24px;
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--bg-main) 60%, var(--green-mid) 100%);
+            border-bottom: 1px solid var(--border);
+            position: relative; overflow: hidden;
+        }
+        .page-header-section::before {
+            content: ''; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(212,175,55,0.06) 0%, transparent 70%); border-radius: 50%;
+        }
+        .header-content { position: relative; z-index: 1; }
+        .header-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 16px; background: rgba(212,175,55,0.1);
+            border: 1px solid var(--border); border-radius: var(--radius-full);
+            font-size: 13px; color: var(--gold-light); margin-bottom: 16px;
+        }
+        .header-title { font-family: var(--font-quran); font-size: 36px; font-weight: 400; color: var(--text-primary); margin-bottom: 8px; }
+        .header-subtitle { font-size: 16px; color: var(--text-secondary); line-height: 1.7; }
+
+        /* Dashboard */
+        .dashboard { padding: 32px 40px 60px; }
+
+        /* Stats Overview - ALL ZERO */
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px; margin-bottom: 40px;
+        }
+        .stat-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 24px;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+            text-align: center;
+        }
+        .stat-card::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-medium); border-color: rgba(212,175,55,0.35); }
+        .stat-card:hover::before { opacity: 1; }
+        .stat-card .icon-box {
+            width: 56px; height: 56px; border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px; margin: 0 auto 16px; box-shadow: var(--shadow-light);
+        }
+        .stat-card .value { font-size: 36px; font-weight: 900; color: var(--gold-main); line-height: 1; margin-bottom: 8px; }
+        .stat-card .label { font-size: 14px; color: var(--text-secondary); font-weight: 600; }
+        .stat-card .sub { font-size: 12px; color: var(--text-secondary); opacity: 0.7; margin-top: 4px; }
+
+        /* Section Title */
+        .section-title {
+            font-size: 22px; font-weight: 700; color: var(--text-primary);
+            margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+        }
+        .section-title .icon {
+            width: 32px; height: 32px; background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+            border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;
+            font-size: 16px; color: var(--bg-main);
+        }
+
+        /* Badges Grid - ALL LOCKED */
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 16px; margin-bottom: 40px;
+        }
+        .badge-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 24px 16px;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+            text-align: center; cursor: pointer;
+        }
+        .badge-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-medium); }
+        .badge-card.locked { opacity: 0.5; filter: grayscale(0.8); }
+        .badge-card.locked:hover { opacity: 0.7; filter: grayscale(0.5); }
+        .badge-card.locked .badge-icon { background: linear-gradient(135deg, #333, #555); }
+        .badge-card.unlocked {
+            border-color: var(--gold-main);
+            animation: badgeUnlock 0.6s ease-out;
+        }
+        .badge-card.unlocked::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-main), var(--gold-light));
+        }
+        .badge-card .badge-icon {
+            width: 64px; height: 64px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 32px; margin: 0 auto 12px; box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+        }
+        .badge-card.unlocked .badge-icon {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold-main), var(--gold-light));
+            animation: glow 2s infinite;
+        }
+        .badge-card .badge-name { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+        .badge-card .badge-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+        .badge-card .lock-icon { position: absolute; top: 8px; left: 8px; font-size: 16px; opacity: 0.5; }
+        .badge-card .unlock-hint {
+            font-size: 11px; color: var(--gold-main); margin-top: 8px; font-weight: 600;
+            background: rgba(212,175,55,0.1); padding: 4px 8px; border-radius: var(--radius-full);
+            display: inline-block;
+        }
+
+        /* Progress Section - ALL ZERO */
+        .progress-section {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 24px; margin-bottom: 40px;
+        }
+        .progress-item {
+            display: flex; align-items: center; gap: 16px; margin-bottom: 20px;
+        }
+        .progress-item:last-child { margin-bottom: 0; }
+        .progress-icon {
+            width: 48px; height: 48px; border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; flex-shrink: 0;
+        }
+        .progress-info { flex: 1; }
+        .progress-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .progress-label { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+        .progress-value { font-size: 14px; font-weight: 700; color: var(--gold-main); }
+        .progress-bar-bg { height: 8px; background: rgba(255,255,255,0.06); border-radius: var(--radius-full); overflow: hidden; }
+        .progress-bar-fill {
+            height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold-main), var(--gold-light));
+            border-radius: var(--radius-full); transition: width 1s cubic-bezier(0.4, 0, 0.2, 1); position: relative;
+        }
+        .progress-bar-fill::after {
+            content: ''; position: absolute; top: 0; right: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        .progress-empty {
+            text-align: center; padding: 40px 20px; color: var(--text-secondary);
+        }
+        .progress-empty .icon { font-size: 48px; margin-bottom: 16px; opacity: 0.5; }
+        .progress-empty .text { font-size: 15px; line-height: 1.7; }
+
+        /* Timeline - EMPTY */
+        .timeline-section { margin-bottom: 40px; }
+        .timeline-empty {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 40px;
+            text-align: center; color: var(--text-secondary);
+        }
+        .timeline-empty .icon { font-size: 64px; margin-bottom: 16px; opacity: 0.5; }
+        .timeline-empty .title { font-size: 20px; font-weight: 700; color: var(--gold-light); margin-bottom: 8px; }
+        .timeline-empty .text { font-size: 14px; line-height: 1.7; }
+        .timeline-empty .hint {
+            margin-top: 20px; padding: 12px 20px; background: rgba(212,175,55,0.1);
+            border: 1px solid var(--border); border-radius: var(--radius-full);
+            font-size: 13px; color: var(--gold-main); font-weight: 600; display: inline-block;
+        }
+
+        /* Mobile */
+        .mobile-toggle { display: none; position: fixed; top: 16px; right: 16px; z-index: 1001; width: 44px; height: 44px; background: var(--bg-element); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--gold-main); font-size: 20px; cursor: pointer; align-items: center; justify-content: center; }
+        .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-element); border-top: 1px solid var(--border); padding: 8px 16px; z-index: 1000; justify-content: space-around; }
+        .bottom-nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 12px; color: var(--text-secondary); text-decoration: none; font-size: 11px; font-weight: 500; transition: all 0.2s ease; border-radius: var(--radius-sm); }
+        .bottom-nav-item .icon { font-size: 22px; }
+        .bottom-nav-item:hover, .bottom-nav-item.active { color: var(--gold-main); }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-right: 0; }
+            .mobile-toggle { display: flex; }
+            .bottom-nav { display: flex; }
+            .page-header-section { padding: 80px 20px 24px; }
+            .header-title { font-size: 28px; }
+            .dashboard { padding: 20px 16px 100px; }
+            .stats-overview { grid-template-columns: repeat(2, 1fr); }
+            .badges-grid { grid-template-columns: repeat(2, 1fr); }
+            .progress-item { flex-direction: column; align-items: flex-start; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo fade-in">
+            <h1>مَقْرَأَةُ ارْتَقِ</h1>
+            <p>ارتقِ بتلاوتك وداوم على حفظك</p>
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item fade-up delay-1"><a href="index.html" class="nav-link"><span class="nav-icon">🏠</span><span>الرئيسية</span></a></li>
+                <li class="nav-item fade-up delay-2"><a href="surah.html" class="nav-link"><span class="nav-icon">📖</span><span>سورة البقرة</span></a></li>
+                <li class="nav-item fade-up delay-3"><a href="tasmee3.html" class="nav-link"><span class="nav-icon">🎤</span><span>التسميع</span></a></li>
+                <li class="nav-item fade-up delay-4"><a href="adhkar.html" class="nav-link"><span class="nav-icon">🤲</span><span>الأذكار</span></a></li>
+                <li class="nav-item fade-up delay-5"><a href="achievements.html" class="nav-link active"><span class="nav-icon">🏆</span><span>الإنجازات</span></a></li>
+                <li class="nav-item fade-up delay-5"><a href="saved.html" class="nav-link"><span class="nav-icon">💾</span><span>المحفوظات</span></a></li>
+                <li class="nav-item fade-up delay-6"><a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span>إعدادات</span></a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer"><p>مَقْرَأَةُ ارْتَقِ © 2026</p></div>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header-section">
+            <div class="header-content">
+                <div class="header-badge fade-in">🏆 الإنجازات والأوسمة</div>
+                <h1 class="header-title fade-up delay-1">إنجازاتي</h1>
+                <p class="header-subtitle fade-up delay-2">«وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ» — سورة التوبة: 105</p>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <!-- Stats Overview - ALL ZERO -->
+            <div class="stats-overview fade-up delay-2">
+                <div class="stat-card">
+                    <div class="icon-box">🏆</div>
+                    <div class="value" id="totalAchievements">0</div>
+                    <div class="label">إجمالي الإنجازات</div>
+                    <div class="sub">من أصل <span id="totalBadges">18</span> وسام</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-box">🥇</div>
+                    <div class="value" id="unlockedBadges">0</div>
+                    <div class="label">الأوسمة المفتوحة</div>
+                    <div class="sub">استمر في التقدم</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-box">📅</div>
+                    <div class="value" id="streakDays">0</div>
+                    <div class="label">أيام المداومة</div>
+                    <div class="sub">يوم متواصل</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-box">📊</div>
+                    <div class="value" id="completionRate">0%</div>
+                    <div class="label">معدل الإنجاز</div>
+                    <div class="sub">نسبة التقدم</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-box">🎤</div>
+                    <div class="value" id="totalTasmee3">0</div>
+                    <div class="label">إجمالي التسميعات</div>
+                    <div class="sub">وجه مُسمَّع</div>
+                </div>
+            </div>
+
+            <!-- Badges Section - ALL LOCKED -->
+            <div class="section-title fade-up delay-3">
+                <div class="icon">🥇</div>
+                <span>الأوسمة</span>
+            </div>
+            <div class="badges-grid fade-up delay-3" id="badgesGrid"></div>
+
+            <!-- Progress Section - ALL ZERO -->
+            <div class="section-title fade-up delay-4">
+                <div class="icon">📊</div>
+                <span>تقدمي</span>
+            </div>
+            <div class="progress-section fade-up delay-4">
+                <div class="progress-empty">
+                    <div class="icon">📊</div>
+                    <div class="text">ابدأ رحلتك مع القرآن لترى تقدمك هنا<br>كل إنجاز يُسجل ويُحتفى به</div>
+                    <div class="hint">💡 ابدأ بحفظ الوجه الأول من سورة البقرة</div>
+                </div>
+            </div>
+
+            <!-- Timeline Section - EMPTY -->
+            <div class="section-title fade-up delay-5">
+                <div class="icon">📅</div>
+                <span>سجل الإنجازات</span>
+            </div>
+            <div class="timeline-section fade-up delay-5">
+                <div class="timeline-empty">
+                    <div class="icon">📋</div>
+                    <div class="title">سجل الإنجازات فارغ</div>
+                    <div class="text">سجل إنجازاتك ستظهر هنا<br>كل خطوة في طريقك نحو حفظ القرآن تُحتفى بها</div>
+                    <div class="hint">🎯 ابدأ بقراءة الوجه الأول من سورة البقرة</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span>الرئيسية</span></a>
+        <a href="surah.html" class="bottom-nav-item"><span class="icon">📖</span><span>البقرة</span></a>
+        <a href="tasmee3.html" class="bottom-nav-item"><span class="icon">🎤</span><span>تسميع</span></a>
+        <a href="adhkar.html" class="bottom-nav-item"><span class="icon">🤲</span><span>أذكار</span></a>
+        <a href="settings.html" class="bottom-nav-item"><span class="icon">⚙️</span><span>إعدادات</span></a>
+    </nav>
+
+    <script src="js/main.js"></script>
+    <script>
+        // ==================== BADGES DATA - ALL LOCKED BY DEFAULT ====================
+        const badgesData = [
+            {
+                id: 'first_step',
+                name: 'الخطوة الأولى',
+                icon: '👣',
+                description: 'أكمل أول وجه من سورة البقرة',
+                condition: (stats) => stats.completedFaces >= 1,
+                category: 'memorization',
+                hint: 'احفظ الوجه الأول'
+            },
+            {
+                id: 'beginner',
+                name: 'المبتدئ',
+                icon: '🌱',
+                description: 'أكمل 5 أوجه من سورة البقرة',
+                condition: (stats) => stats.completedFaces >= 5,
+                category: 'memorization',
+                hint: 'احفظ 5 أوجه'
+            },
+            {
+                id: 'student',
+                name: 'الطالب',
+                icon: '📚',
+                description: 'أكمل 10 أوجه من سورة البقرة',
+                condition: (stats) => stats.completedFaces >= 10,
+                category: 'memorization',
+                hint: 'احفظ 10 أوجه'
+            },
+            {
+                id: 'advanced',
+                name: 'المتقدم',
+                icon: '📖',
+                description: 'أكمل 20 وجهاً من سورة البقرة',
+                condition: (stats) => stats.completedFaces >= 20,
+                category: 'memorization',
+                hint: 'احفظ 20 وجهاً'
+            },
+            {
+                id: 'expert',
+                name: 'الخبير',
+                icon: '🎯',
+                description: 'أكمل 30 وجهاً من سورة البقرة',
+                condition: (stats) => stats.completedFaces >= 30,
+                category: 'memorization',
+                hint: 'احفظ 30 وجهاً'
+            },
+            {
+                id: 'master',
+                name: 'الحافظ',
+                icon: '👑',
+                description: 'أكمل سورة البقرة كاملة (48 وجهاً)',
+                condition: (stats) => stats.completedFaces >= 48,
+                category: 'memorization',
+                hint: 'احفظ السورة كاملة'
+            },
+            {
+                id: 'first_tasmee3',
+                name: 'أول تسميع',
+                icon: '🎤',
+                description: 'قم بأول تسميع لوجه واحد',
+                condition: (stats) => stats.totalTasmee3 >= 1,
+                category: 'tasmee3',
+                hint: 'اسمع الوجه الأول'
+            },
+            {
+                id: 'tasmee3_10',
+                name: 'المُسمِّع',
+                icon: '🎙️',
+                description: 'أكمل 10 تسميعات',
+                condition: (stats) => stats.totalTasmee3 >= 10,
+                category: 'tasmee3',
+                hint: 'اسمع 10 أوجه'
+            },
+            {
+                id: 'tasmee3_50',
+                name: 'المُتقن',
+                icon: '🏅',
+                description: 'أكمل 50 تسميعاً',
+                condition: (stats) => stats.totalTasmee3 >= 50,
+                category: 'tasmee3',
+                hint: 'اسمع 50 وجهاً'
+            },
+            {
+                id: 'adhkar_beginner',
+                name: 'ذاكر الله',
+                icon: '🤲',
+                description: 'أكمل فئة واحدة من الأذكار',
+                condition: (stats) => stats.completedAdhkarCategories >= 1,
+                category: 'adhkar',
+                hint: 'أكمل فئة أذكار'
+            },
+            {
+                id: 'adhkar_master',
+                name: 'الذاكر',
+                icon: '✨',
+                description: 'أكمل جميع فئات الأذكار',
+                condition: (stats) => stats.completedAdhkarCategories >= 8,
+                category: 'adhkar',
+                hint: 'أكمل كل الأذكار'
+            },
+            {
+                id: 'streak_3',
+                name: 'المُداوم',
+                icon: '🔥',
+                description: '3 أيام مداومة متتالية',
+                condition: (stats) => stats.streakDays >= 3,
+                category: 'streak',
+                hint: 'داوم 3 أيام'
+            },
+            {
+                id: 'streak_7',
+                name: 'المُجتهد',
+                icon: '⚡',
+                description: 'أسبوع كامل من المداومة',
+                condition: (stats) => stats.streakDays >= 7,
+                category: 'streak',
+                hint: 'داوم أسبوع'
+            },
+            {
+                id: 'streak_30',
+                name: 'الصابر',
+                icon: '💎',
+                description: '30 يوماً من المداومة',
+                condition: (stats) => stats.streakDays >= 30,
+                category: 'streak',
+                hint: 'داوم شهراً'
+            },
+            {
+                id: 'first_note',
+                name: 'المُدَوِّن',
+                icon: '📝',
+                description: 'أضف أول ملاحظة',
+                condition: (stats) => stats.totalNotes >= 1,
+                category: 'notes',
+                hint: 'أضف ملاحظة'
+            },
+            {
+                id: 'first_favorite',
+                name: 'المُفضِّل',
+                icon: '🔖',
+                description: 'أضف أول آية للمفضلة',
+                condition: (stats) => stats.totalFavorites >= 1,
+                category: 'favorites',
+                hint: 'أضف للمفضلة'
+            },
+            {
+                id: 'night_reader',
+                name: 'قارئ الليل',
+                icon: '🌙',
+                description: 'اقرأ في وقت متأخر من الليل',
+                condition: (stats) => stats.nightReading >= 1,
+                category: 'reading',
+                hint: 'اقرأ ليلاً'
+            },
+            {
+                id: 'morning_reader',
+                name: 'قارئ الفجر',
+                icon: '🌅',
+                description: 'اقرأ في وقت الفجر',
+                condition: (stats) => stats.morningReading >= 1,
+                category: 'reading',
+                hint: 'اقرأ فجراً'
+            }
+        ];
+
+        // ==================== INIT - ALL ZERO ====================
+        function init() {
+            // All stats start at 0 for new user
+            const stats = {
+                completedFaces: 0,
+                totalTasmee3: 0,
+                completedAdhkarCategories: 0,
+                streakDays: 0,
+                totalNotes: 0,
+                totalFavorites: 0,
+                nightReading: 0,
+                morningReading: 0,
+                totalAchievements: 0,
+                unlockedBadges: []
+            };
+
+            // Try to load from storage if exists (but show 0 for new user)
+            if (window.Artaqi) {
+                const stored = loadStoredStats();
+                if (stored) {
+                    Object.assign(stats, stored);
+                }
+            }
+
+            renderStats(stats);
+            renderBadges(stats);
+            renderProgress(stats);
+            renderTimeline(stats);
+        }
+
+        function loadStoredStats() {
+            try {
+                const tasmee3Data = Artaqi.DataManager.get('tasmee3Data', []);
+                const adhkarProgress = Artaqi.DataManager.get('adhkarProgress', {});
+                const notes = Artaqi.DataManager.get('notes', []);
+                const favorites = Artaqi.DataManager.get('favorites', []);
+                const streakData = Artaqi.DataManager.get('streakData', { current: 0 });
+
+                return {
+                    completedFaces: tasmee3Data.filter(t => t.completed).length,
+                    totalTasmee3: tasmee3Data.length,
+                    completedAdhkarCategories: Object.keys(adhkarProgress).filter(k => {
+                        const cat = adhkarProgress[k];
+                        return cat && Object.keys(cat).length > 0;
+                    }).length,
+                    streakDays: streakData.current || 0,
+                    totalNotes: notes.length,
+                    totalFavorites: favorites.length,
+                    nightReading: 0,
+                    morningReading: 0
+                };
+            } catch (e) {
+                return null;
+            }
+        }
+
+        // ==================== RENDER STATS ====================
+        function renderStats(stats) {
+            // Calculate unlocked badges
+            const unlocked = badgesData.filter(b => b.condition(stats)).map(b => b.id);
+            stats.unlockedBadges = unlocked;
+            stats.totalAchievements = unlocked.length;
+
+            document.getElementById('totalAchievements').textContent = stats.totalAchievements;
+            document.getElementById('unlockedBadges').textContent = stats.unlockedBadges.length;
+            document.getElementById('streakDays').textContent = stats.streakDays;
+            document.getElementById('totalTasmee3').textContent = stats.totalTasmee3;
+
+            const rate = badgesData.length > 0 ? Math.round((stats.totalAchievements / badgesData.length) * 100) : 0;
+            document.getElementById('completionRate').textContent = rate + '%';
+        }
+
+        // ==================== RENDER BADGES - LOCKED BY DEFAULT ====================
+        function renderBadges(stats) {
+            const container = document.getElementById('badgesGrid');
+            let html = '';
+
+            badgesData.forEach((badge, index) => {
+                const isUnlocked = stats.unlockedBadges.includes(badge.id);
+                const statusClass = isUnlocked ? 'unlocked' : 'locked';
+                const lockIcon = isUnlocked ? '' : '<div class="lock-icon">🔒</div>';
+                const hint = isUnlocked ? '' : `<div class="unlock-hint">💡 ${badge.hint}</div>`;
+
+                html += `
+                    <div class="badge-card ${statusClass} fade-up delay-${Math.min(index % 5 + 1, 5)}">
+                        ${lockIcon}
+                        <div class="badge-icon">${badge.icon}</div>
+                        <div class="badge-name">${badge.name}</div>
+                        <div class="badge-desc">${badge.description}</div>
+                        ${hint}
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // ==================== RENDER PROGRESS ====================
+        function renderProgress(stats) {
+            // Progress is shown only when user has some progress
+            if (stats.completedFaces === 0 && stats.totalTasmee3 === 0 && stats.streakDays === 0) {
+                // Keep the empty state
+                return;
+            }
+
+            // Show progress bars when user has progress
+            const progressSection = document.querySelector('.progress-section');
+            const progressData = [
+                { id: 'memorization', label: 'حفظ سورة البقرة', icon: '📖', max: 48, value: stats.completedFaces, unit: 'وجه' },
+                { id: 'tasmee3', label: 'التسميع', icon: '🎤', max: 100, value: stats.totalTasmee3, unit: 'تسميع' },
+                { id: 'adhkar', label: 'الأذكار', icon: '🤲', max: 8, value: stats.completedAdhkarCategories, unit: 'فئة' },
+                { id: 'streak', label: 'المداومة', icon: '🔥', max: 30, value: stats.streakDays, unit: 'يوم' }
+            ];
+
+            let html = '';
+            progressData.forEach((item, index) => {
+                const percent = Math.min((item.value / item.max) * 100, 100);
+                html += `
+                    <div class="progress-item fade-up delay-${Math.min(index + 1, 5)}">
+                        <div class="progress-icon">${item.icon}</div>
+                        <div class="progress-info">
+                            <div class="progress-header-row">
+                                <div class="progress-label">${item.label}</div>
+                                <div class="progress-value">${item.value} / ${item.max} ${item.unit}</div>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            progressSection.innerHTML = html;
+        }
+
+        // ==================== RENDER TIMELINE ====================
+        function renderTimeline(stats) {
+            // Timeline is empty until user has achievements
+            if (stats.totalAchievements === 0) {
+                // Keep the empty state
+                return;
+            }
+
+            // Build timeline from achievements
+            const timeline = [];
+
+            // Add tasmee3 events
+            if (stats.totalTasmee3 > 0) {
+                timeline.push({
+                    date: new Date().toISOString(),
+                    title: 'أول تسميع',
+                    description: 'تم تسميع الوجه الأول بنجاح',
+                    type: 'tasmee3'
+                });
+            }
+
+            // Add badge unlock events
+            stats.unlockedBadges.forEach(badgeId => {
+                const badge = badgesData.find(b => b.id === badgeId);
+                if (badge) {
+                    timeline.push({
+                        date: new Date().toISOString(),
+                        title: 'فتح وسام: ' + badge.name,
+                        description: badge.description,
+                        type: 'badge'
+                    });
+                }
+            });
+
+            // Sort by date and show
+            timeline.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            if (timeline.length > 0) {
+                const timelineSection = document.querySelector('.timeline-section');
+                let html = '<div class="timeline">';
+                timeline.slice(0, 15).forEach((event, index) => {
+                    const date = new Date(event.date);
+                    const dateStr = date.toLocaleDateString('ar-SA', { year: 'numeric', month: 'short', day: 'numeric' });
+
+                    html += `
+                        <div class="timeline-item fade-up delay-${Math.min(index + 1, 5)}">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">${dateStr}</div>
+                                <div class="timeline-title">${event.title}</div>
+                                <div class="timeline-desc">${event.description}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                timelineSection.innerHTML = html;
+            }
+        }
+
+        // ==================== SIDEBAR ====================
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            init();
+        });
+    </script>
+</body>
+</html>

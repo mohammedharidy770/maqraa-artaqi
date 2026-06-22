@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحفوظات — مَقْرَأَةُ ارْتَقِ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;700;900&family=Amiri+Quran&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-dark: #032F27;
+            --green-mid: #0C4D40;
+            --green-light: #1E6A59;
+            --gold-main: #D4AF37;
+            --gold-light: #E6C75A;
+            --gold-dark: #B08A22;
+            --bg-main: #001B17;
+            --bg-element: #072D25;
+            --bg-card: #0A3A30;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B8C1BD;
+            --border: rgba(212,175,55,0.20);
+            --shadow-light: 0 4px 10px rgba(0,0,0,0.15);
+            --shadow-medium: 0 8px 20px rgba(0,0,0,0.25);
+            --shadow-strong: 0 15px 35px rgba(0,0,0,0.35);
+            --font-main: 'Cairo', sans-serif;
+            --font-quran: 'Amiri Quran', serif;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 999px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: var(--radius-full); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        .fade-up { animation: fadeUp 0.6s ease-out forwards; opacity: 0; }
+        .scale-in { animation: scaleIn 0.5s ease-out forwards; opacity: 0; }
+        .slide-in { animation: slideIn 0.4s ease-out forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed; right: 0; top: 0; width: 260px; height: 100vh;
+            background: linear-gradient(180deg, var(--bg-element) 0%, var(--green-dark) 100%);
+            border-left: 1px solid var(--border); z-index: 1000;
+            padding: 24px 16px; display: flex; flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+        .sidebar-logo { text-align: center; padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+        .sidebar-logo h1 { font-family: var(--font-quran); font-size: 28px; color: var(--gold-main); font-weight: 400; line-height: 1.4; }
+        .sidebar-logo p { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+        .nav-menu { list-style: none; flex: 1; }
+        .nav-item { margin-bottom: 4px; }
+        .nav-link {
+            display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+            border-radius: var(--radius-md); color: var(--text-secondary);
+            text-decoration: none; font-size: 15px; font-weight: 500;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .nav-link::before {
+            content: ''; position: absolute; right: 0; top: 0; width: 3px; height: 100%;
+            background: var(--gold-main); border-radius: var(--radius-full);
+            transform: scaleY(0); transition: transform 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active { background: rgba(212,175,55,0.08); color: var(--gold-light); }
+        .nav-link:hover::before, .nav-link.active::before { transform: scaleY(1); }
+        .nav-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .sidebar-footer { padding-top: 16px; border-top: 1px solid var(--border); text-align: center; }
+        .sidebar-footer p { font-size: 12px; color: var(--text-secondary); opacity: 0.6; }
+
+        .main-content { margin-right: 260px; min-height: 100vh; }
+
+        /* Header */
+        .page-header-section {
+            padding: 40px 40px 24px;
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--bg-main) 60%, var(--green-mid) 100%);
+            border-bottom: 1px solid var(--border);
+            position: relative; overflow: hidden;
+        }
+        .page-header-section::before {
+            content: ''; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(212,175,55,0.06) 0%, transparent 70%); border-radius: 50%;
+        }
+        .header-content { position: relative; z-index: 1; }
+        .header-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 16px; background: rgba(212,175,55,0.1);
+            border: 1px solid var(--border); border-radius: var(--radius-full);
+            font-size: 13px; color: var(--gold-light); margin-bottom: 16px;
+        }
+        .header-title { font-family: var(--font-quran); font-size: 36px; font-weight: 400; color: var(--text-primary); margin-bottom: 8px; }
+        .header-subtitle { font-size: 16px; color: var(--text-secondary); line-height: 1.7; }
+
+        /* Dashboard */
+        .dashboard { padding: 32px 40px 60px; }
+
+        /* Tabs */
+        .tabs-container {
+            display: flex; gap: 8px; margin-bottom: 24px;
+            overflow-x: auto; padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+        .tabs-container::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            display: flex; align-items: center; gap: 8px;
+            padding: 12px 20px; background: var(--bg-card);
+            border: 1px solid var(--border); border-radius: var(--radius-full);
+            color: var(--text-secondary); font-family: var(--font-main);
+            font-size: 14px; font-weight: 600; cursor: pointer;
+            transition: all 0.3s ease; white-space: nowrap; flex-shrink: 0;
+        }
+        .tab-btn:hover { background: rgba(212,175,55,0.08); border-color: var(--gold-main); color: var(--gold-light); }
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+            color: var(--bg-main); border-color: transparent;
+            box-shadow: 0 4px 15px rgba(212,175,55,0.3);
+        }
+        .tab-btn .count {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 22px; height: 22px; background: rgba(255,255,255,0.2);
+            border-radius: 50%; font-size: 11px; font-weight: 700;
+        }
+        .tab-btn.active .count { background: rgba(0,0,0,0.2); color: var(--bg-main); }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center; padding: 60px 20px;
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); margin-bottom: 32px;
+        }
+        .empty-state .icon { font-size: 64px; margin-bottom: 16px; opacity: 0.5; }
+        .empty-state .title { font-size: 20px; font-weight: 700; color: var(--gold-light); margin-bottom: 8px; }
+        .empty-state .text { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; }
+        .empty-state .hint {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 20px; background: rgba(212,175,55,0.1);
+            border: 1px solid var(--border); border-radius: var(--radius-full);
+            font-size: 13px; color: var(--gold-main); font-weight: 600;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px; margin-bottom: 32px;
+        }
+        .saved-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 20px;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .saved-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-medium); border-color: rgba(212,175,55,0.35); }
+        .saved-card::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .saved-card:hover::before { opacity: 1; }
+        .saved-card .card-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 12px; gap: 12px;
+        }
+        .saved-card .card-title {
+            font-size: 15px; font-weight: 700; color: var(--gold-light); line-height: 1.5;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .saved-card .card-title .icon { font-size: 18px; }
+        .saved-card .card-actions {
+            display: flex; gap: 6px; flex-shrink: 0;
+        }
+        .saved-card .card-action-btn {
+            width: 32px; height: 32px; border-radius: var(--radius-sm);
+            background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+            color: var(--text-secondary); font-size: 14px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .saved-card .card-action-btn:hover { background: rgba(212,175,55,0.1); color: var(--gold-light); border-color: var(--gold-main); }
+        .saved-card .card-action-btn.delete:hover { background: rgba(255,0,0,0.1); color: #ff6b6b; border-color: #ff6b6b; }
+        .saved-card .card-content {
+            font-family: var(--font-quran); font-size: 18px; line-height: 2.2;
+            color: var(--text-primary); text-align: justify; margin-bottom: 12px;
+            padding: 12px; background: rgba(0,0,0,0.2); border-radius: var(--radius-md);
+        }
+        .saved-card .card-meta {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 12px; color: var(--text-secondary); flex-wrap: wrap; gap: 8px;
+        }
+        .saved-card .card-meta .location { display: flex; align-items: center; gap: 4px; }
+        .saved-card .card-meta .date { display: flex; align-items: center; gap: 4px; }
+
+        /* Reading History */
+        .history-list {
+            display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px;
+        }
+        .history-item {
+            display: flex; align-items: center; gap: 16px;
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-md); padding: 16px 20px;
+            transition: all 0.3s ease;
+        }
+        .history-item:hover { border-color: rgba(212,175,55,0.35); transform: translateX(-4px); }
+        .history-item .history-icon {
+            width: 44px; height: 44px; border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; flex-shrink: 0;
+        }
+        .history-item .history-info { flex: 1; }
+        .history-item .history-title { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+        .history-item .history-desc { font-size: 12px; color: var(--text-secondary); }
+        .history-item .history-time { font-size: 12px; color: var(--gold-main); font-weight: 600; flex-shrink: 0; }
+
+        /* Mobile */
+        .mobile-toggle { display: none; position: fixed; top: 16px; right: 16px; z-index: 1001; width: 44px; height: 44px; background: var(--bg-element); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--gold-main); font-size: 20px; cursor: pointer; align-items: center; justify-content: center; }
+        .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-element); border-top: 1px solid var(--border); padding: 8px 16px; z-index: 1000; justify-content: space-around; }
+        .bottom-nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 12px; color: var(--text-secondary); text-decoration: none; font-size: 11px; font-weight: 500; transition: all 0.2s ease; border-radius: var(--radius-sm); }
+        .bottom-nav-item .icon { font-size: 22px; }
+        .bottom-nav-item:hover, .bottom-nav-item.active { color: var(--gold-main); }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-right: 0; }
+            .mobile-toggle { display: flex; }
+            .bottom-nav { display: flex; }
+            .page-header-section { padding: 80px 20px 24px; }
+            .header-title { font-size: 28px; }
+            .dashboard { padding: 20px 16px 100px; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .saved-card .card-header { flex-direction: column; gap: 8px; }
+            .history-item { flex-direction: column; align-items: flex-start; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo fade-in">
+            <h1>مَقْرَأَةُ ارْتَقِ</h1>
+            <p>ارتقِ بتلاوتك وداوم على حفظك</p>
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item fade-up delay-1"><a href="index.html" class="nav-link"><span class="nav-icon">🏠</span><span>الرئيسية</span></a></li>
+                <li class="nav-item fade-up delay-2"><a href="surah.html" class="nav-link"><span class="nav-icon">📖</span><span>سورة البقرة</span></a></li>
+                <li class="nav-item fade-up delay-3"><a href="tasmee3.html" class="nav-link"><span class="nav-icon">🎤</span><span>التسميع</span></a></li>
+                <li class="nav-item fade-up delay-4"><a href="adhkar.html" class="nav-link"><span class="nav-icon">🤲</span><span>الأذكار</span></a></li>
+                <li class="nav-item fade-up delay-5"><a href="achievements.html" class="nav-link"><span class="nav-icon">🏆</span><span>الإنجازات</span></a></li>
+                <li class="nav-item fade-up delay-5"><a href="saved.html" class="nav-link active"><span class="nav-icon">💾</span><span>المحفوظات</span></a></li>
+                <li class="nav-item fade-up delay-6"><a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span>إعدادات</span></a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer"><p>مَقْرَأَةُ ارْتَقِ © 2026</p></div>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header-section">
+            <div class="header-content">
+                <div class="header-badge fade-in">💾 المحفوظات</div>
+                <h1 class="header-title fade-up delay-1">محفوظاتي</h1>
+                <p class="header-subtitle fade-up delay-2">«فَذَكِّرْ نَفْعَتِ الذِّكْرَى» — سورة الأعلى: 9</p>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <!-- Tabs -->
+            <div class="tabs-container fade-up delay-2">
+                <button class="tab-btn active" onclick="switchTab('favorites')" id="tab-favorites">
+                    <span>🔖</span>
+                    <span>المفضلة</span>
+                    <span class="count" id="favCount">0</span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('notes')" id="tab-notes">
+                    <span>📝</span>
+                    <span>الملاحظات</span>
+                    <span class="count" id="notesCount">0</span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('history')" id="tab-history">
+                    <span>📜</span>
+                    <span>سجل القراءة</span>
+                    <span class="count" id="historyCount">0</span>
+                </button>
+            </div>
+
+            <!-- Content Area -->
+            <div id="contentArea">
+                <!-- Empty state will be shown by default -->
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span>الرئيسية</span></a>
+        <a href="surah.html" class="bottom-nav-item"><span class="icon">📖</span><span>البقرة</span></a>
+        <a href="tasmee3.html" class="bottom-nav-item"><span class="icon">🎤</span><span>تسميع</span></a>
+        <a href="adhkar.html" class="bottom-nav-item"><span class="icon">🤲</span><span>أذكار</span></a>
+        <a href="settings.html" class="bottom-nav-item"><span class="icon">⚙️</span><span>إعدادات</span></a>
+    </nav>
+
+    <script src="js/main.js"></script>
+    <script>
+        let currentTab = 'favorites';
+
+        // ==================== INIT ====================
+        function init() {
+            loadData();
+            switchTab('favorites');
+        }
+
+        // ==================== LOAD DATA ====================
+        function loadData() {
+            let favorites = [];
+            let notes = [];
+            let history = [];
+
+            if (window.Artaqi) {
+                favorites = Artaqi.DataManager.get('favorites', []);
+                notes = Artaqi.DataManager.get('notes', []);
+                history = Artaqi.DataManager.get('readingHistory', []);
+            }
+
+            document.getElementById('favCount').textContent = favorites.length;
+            document.getElementById('notesCount').textContent = notes.length;
+            document.getElementById('historyCount').textContent = history.length;
+
+            return { favorites, notes, history };
+        }
+
+        // ==================== SWITCH TAB ====================
+        function switchTab(tab) {
+            currentTab = tab;
+
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+
+            const data = loadData();
+            const container = document.getElementById('contentArea');
+
+            if (tab === 'favorites') {
+                renderFavorites(data.favorites, container);
+            } else if (tab === 'notes') {
+                renderNotes(data.notes, container);
+            } else if (tab === 'history') {
+                renderHistory(data.history, container);
+            }
+        }
+
+        // ==================== RENDER FAVORITES ====================
+        function renderFavorites(favorites, container) {
+            if (favorites.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state fade-up delay-3">
+                        <div class="icon">🔖</div>
+                        <div class="title">لا توجد آيات مفضلة</div>
+                        <div class="text">احفظ الآيات التي تهمك في المفضلة<br>اضغط على أي آية في سورة البقرة واختر "حفظ في المفضلة"</div>
+                        <div class="hint">💡 اذهب إلى سورة البقرة واضغط على أي آية</div>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '<div class="cards-grid">';
+            favorites.forEach((fav, index) => {
+                html += `
+                    <div class="saved-card fade-up delay-${Math.min(index % 5 + 1, 5)}">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <span class="icon">🔖</span>
+                                <span>آية ${fav.ayah || '---'} — ${fav.surah || 'البقرة'}</span>
+                            </div>
+                            <div class="card-actions">
+                                <button class="card-action-btn" onclick="copyText('${fav.text || ''}')" title="نسخ">📋</button>
+                                <button class="card-action-btn delete" onclick="removeFavorite(${index})" title="حذف">🗑️</button>
+                            </div>
+                        </div>
+                        <div class="card-content">${fav.text || '---'}</div>
+                        <div class="card-meta">
+                            <div class="location">📄 صفحة ${fav.page || '---'}</div>
+                            <div class="date">📅 ${formatDate(fav.date)}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // ==================== RENDER NOTES ====================
+        function renderNotes(notes, container) {
+            if (notes.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state fade-up delay-3">
+                        <div class="icon">📝</div>
+                        <div class="title">لا توجد ملاحظات</div>
+                        <div class="text">سجل ملاحظاتك وأفكارك أثناء القراءة<br>اضغط على أي آية واختر "إضافة ملاحظة"</div>
+                        <div class="hint">💡 اذهب إلى سورة البقرة واضغط على أي آية</div>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '<div class="cards-grid">';
+            notes.forEach((note, index) => {
+                html += `
+                    <div class="saved-card fade-up delay-${Math.min(index % 5 + 1, 5)}">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <span class="icon">📝</span>
+                                <span>ملاحظة — ${note.surah || 'البقرة'}</span>
+                            </div>
+                            <div class="card-actions">
+                                <button class="card-action-btn" onclick="copyText('${note.text || ''}')" title="نسخ">📋</button>
+                                <button class="card-action-btn delete" onclick="removeNote(${index})" title="حذف">🗑️</button>
+                            </div>
+                        </div>
+                        <div class="card-content">${note.text || '---'}</div>
+                        <div class="card-meta">
+                            <div class="location">📄 صفحة ${note.page || '---'}</div>
+                            <div class="date">📅 ${formatDate(note.date)}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // ==================== RENDER HISTORY ====================
+        function renderHistory(history, container) {
+            if (history.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state fade-up delay-3">
+                        <div class="icon">📜</div>
+                        <div class="title">لا يوجد سجل قراءة</div>
+                        <div class="text">سجل قراءاتك ستظهر هنا تلقائياً<br>كلما قرأت في سورة البقرة</div>
+                        <div class="hint">💡 ابدأ بقراءة سورة البقرة</div>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '<div class="history-list">';
+            history.slice().reverse().forEach((item, index) => {
+                html += `
+                    <div class="history-item fade-up delay-${Math.min(index % 5 + 1, 5)}">
+                        <div class="history-icon">📖</div>
+                        <div class="history-info">
+                            <div class="history-title">قراءة سورة ${item.surah || 'البقرة'}</div>
+                            <div class="history-desc">الصفحة ${item.page || '---'} — الوجه ${item.face || '---'}</div>
+                        </div>
+                        <div class="history-time">${formatDate(item.date)}</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // ==================== ACTIONS ====================
+        function copyText(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    if (window.Artaqi) {
+                        Artaqi.UI.toast('تم النسخ', '✓', 'success');
+                    }
+                });
+            }
+        }
+
+        function removeFavorite(index) {
+            if (!window.Artaqi) return;
+            const favorites = Artaqi.DataManager.get('favorites', []);
+            favorites.splice(index, 1);
+            Artaqi.DataManager.set('favorites', favorites);
+            loadData();
+            switchTab('favorites');
+            if (window.Artaqi) {
+                Artaqi.UI.toast('تم الحذف من المفضلة', '🗑️', 'success');
+            }
+        }
+
+        function removeNote(index) {
+            if (!window.Artaqi) return;
+            const notes = Artaqi.DataManager.get('notes', []);
+            notes.splice(index, 1);
+            Artaqi.DataManager.set('notes', notes);
+            loadData();
+            switchTab('notes');
+            if (window.Artaqi) {
+                Artaqi.UI.toast('تم حذف الملاحظة', '🗑️', 'success');
+            }
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '---';
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('ar-SA', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        }
+
+        // ==================== SIDEBAR ====================
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.Artaqi) {
+                init();
+            } else {
+                setTimeout(function() {
+                    if (window.Artaqi) {
+                        init();
+                    }
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>

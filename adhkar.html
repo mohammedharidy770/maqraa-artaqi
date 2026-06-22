@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأذكار — مَقْرَأَةُ ارْتَقِ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;700;900&family=Amiri+Quran&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-dark: #032F27;
+            --green-mid: #0C4D40;
+            --green-light: #1E6A59;
+            --gold-main: #D4AF37;
+            --gold-light: #E6C75A;
+            --gold-dark: #B08A22;
+            --bg-main: #001B17;
+            --bg-element: #072D25;
+            --bg-card: #0A3A30;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B8C1BD;
+            --border: rgba(212,175,55,0.20);
+            --shadow-light: 0 4px 10px rgba(0,0,0,0.15);
+            --shadow-medium: 0 8px 20px rgba(0,0,0,0.25);
+            --shadow-strong: 0 15px 35px rgba(0,0,0,0.35);
+            --font-main: 'Cairo', sans-serif;
+            --font-quran: 'Amiri Quran', serif;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 999px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: var(--radius-full); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        @keyframes countUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes checkBounce { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+        @keyframes glow { 0%, 100% { box-shadow: 0 0 5px rgba(212,175,55,0.3); } 50% { box-shadow: 0 0 20px rgba(212,175,55,0.6); } }
+
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        .fade-up { animation: fadeUp 0.6s ease-out forwards; opacity: 0; }
+        .scale-in { animation: scaleIn 0.5s ease-out forwards; opacity: 0; }
+        .slide-in { animation: slideIn 0.4s ease-out forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed; right: 0; top: 0; width: 260px; height: 100vh;
+            background: linear-gradient(180deg, var(--bg-element) 0%, var(--green-dark) 100%);
+            border-left: 1px solid var(--border); z-index: 1000;
+            padding: 24px 16px; display: flex; flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+        .sidebar-logo { text-align: center; padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+        .sidebar-logo h1 { font-family: var(--font-quran); font-size: 28px; color: var(--gold-main); font-weight: 400; line-height: 1.4; }
+        .sidebar-logo p { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+        .nav-menu { list-style: none; flex: 1; }
+        .nav-item { margin-bottom: 4px; }
+        .nav-link {
+            display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+            border-radius: var(--radius-md); color: var(--text-secondary);
+            text-decoration: none; font-size: 15px; font-weight: 500;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .nav-link::before {
+            content: ''; position: absolute; right: 0; top: 0; width: 3px; height: 100%;
+            background: var(--gold-main); border-radius: var(--radius-full);
+            transform: scaleY(0); transition: transform 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active { background: rgba(212,175,55,0.08); color: var(--gold-light); }
+        .nav-link:hover::before, .nav-link.active::before { transform: scaleY(1); }
+        .nav-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .sidebar-footer { padding-top: 16px; border-top: 1px solid var(--border); text-align: center; }
+        .sidebar-footer p { font-size: 12px; color: var(--text-secondary); opacity: 0.6; }
+
+        .main-content { margin-right: 260px; min-height: 100vh; }
+
+        /* Header */
+        .page-header-section {
+            padding: 40px 40px 24px;
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--bg-main) 60%, var(--green-mid) 100%);
+            border-bottom: 1px solid var(--border);
+            position: relative; overflow: hidden;
+        }
+        .page-header-section::before {
+            content: ''; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(212,175,55,0.06) 0%, transparent 70%); border-radius: 50%;
+        }
+        .header-content { position: relative; z-index: 1; }
+        .header-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 16px; background: rgba(212,175,55,0.1);
+            border: 1px solid var(--border); border-radius: var(--radius-full);
+            font-size: 13px; color: var(--gold-light); margin-bottom: 16px;
+        }
+        .header-title { font-family: var(--font-quran); font-size: 36px; font-weight: 400; color: var(--text-primary); margin-bottom: 8px; }
+        .header-subtitle { font-size: 16px; color: var(--text-secondary); line-height: 1.7; }
+
+        /* Dashboard */
+        .dashboard { padding: 32px 40px 60px; }
+
+        /* Progress Overview */
+        .progress-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px; margin-bottom: 32px;
+        }
+        .overview-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 24px;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .overview-card::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .overview-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-medium); border-color: rgba(212,175,55,0.35); }
+        .overview-card:hover::before { opacity: 1; }
+        .overview-card .label { font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
+        .overview-card .value { font-size: 32px; font-weight: 700; color: var(--gold-main); line-height: 1; }
+        .overview-card .value .unit { font-size: 14px; font-weight: 400; color: var(--text-secondary); margin-right: 4px; }
+        .overview-card .sub { font-size: 13px; color: var(--text-secondary); margin-top: 8px; }
+        .overview-card .icon-box {
+            width: 48px; height: 48px; border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin-bottom: 16px; box-shadow: var(--shadow-light);
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 22px; font-weight: 700; color: var(--text-primary);
+            margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+        }
+        .section-title .icon {
+            width: 32px; height: 32px; background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+            border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;
+            font-size: 16px; color: var(--bg-main);
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex; gap: 8px; margin-bottom: 24px;
+            overflow-x: auto; padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+        .category-tabs::-webkit-scrollbar { display: none; }
+        .category-tab {
+            display: flex; align-items: center; gap: 8px;
+            padding: 12px 20px; background: var(--bg-card);
+            border: 1px solid var(--border); border-radius: var(--radius-full);
+            color: var(--text-secondary); font-family: var(--font-main);
+            font-size: 14px; font-weight: 600; cursor: pointer;
+            transition: all 0.3s ease; white-space: nowrap; flex-shrink: 0;
+        }
+        .category-tab:hover { background: rgba(212,175,55,0.08); border-color: var(--gold-main); color: var(--gold-light); }
+        .category-tab.active {
+            background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+            color: var(--bg-main); border-color: transparent;
+            box-shadow: 0 4px 15px rgba(212,175,55,0.3);
+        }
+        .category-tab .icon { font-size: 16px; }
+
+        /* Adhkar Cards */
+        .adhkar-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+        .adhkar-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 24px;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .adhkar-card:hover { border-color: rgba(212,175,55,0.35); box-shadow: var(--shadow-light); }
+        .adhkar-card.completed { border-color: var(--green-light); background: linear-gradient(135deg, var(--bg-card), rgba(30,106,89,0.05)); }
+        .adhkar-card.completed::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 4px; height: 100%;
+            background: linear-gradient(180deg, var(--green-light), var(--gold-main)); border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+        }
+
+        .adhkar-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 16px; gap: 16px;
+        }
+        .adhkar-title { font-size: 16px; font-weight: 700; color: var(--gold-light); line-height: 1.5; }
+        .adhkar-badge {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 4px 12px; background: rgba(212,175,55,0.1);
+            border: 1px solid var(--border); border-radius: var(--radius-full);
+            font-size: 12px; font-weight: 600; color: var(--gold-main); flex-shrink: 0;
+        }
+        .adhkar-badge.completed { background: rgba(30,106,89,0.2); color: var(--green-light); border-color: var(--green-light); }
+
+        .adhkar-text {
+            font-family: var(--font-quran); font-size: 20px; line-height: 2.4;
+            color: var(--text-primary); text-align: justify; margin-bottom: 16px;
+            padding: 16px; background: rgba(0,0,0,0.2); border-radius: var(--radius-md);
+        }
+        .adhkar-text .highlight { color: var(--gold-main); font-weight: 700; }
+
+        .adhkar-meta {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 12px;
+        }
+        .adhkar-source { font-size: 12px; color: var(--text-secondary); font-style: italic; }
+        .adhkar-virtue {
+            font-size: 13px; color: var(--gold-light); background: rgba(212,175,55,0.08);
+            padding: 8px 16px; border-radius: var(--radius-full); border: 1px solid var(--border);
+        }
+
+        .adhkar-actions {
+            display: flex; align-items: center; gap: 12px; margin-top: 16px;
+            padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.04);
+        }
+        .counter-display {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 14px; color: var(--text-secondary);
+        }
+        .counter-display .current { font-size: 24px; font-weight: 900; color: var(--gold-main); }
+        .counter-display .sep { color: var(--text-secondary); }
+        .counter-display .target { font-size: 16px; color: var(--text-secondary); }
+
+        .btn {
+            display: flex; align-items: center; gap: 8px; padding: 12px 24px;
+            border-radius: var(--radius-full); font-family: var(--font-main);
+            font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+            border: none; position: relative; overflow: hidden;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+            color: var(--bg-main); box-shadow: 0 4px 15px rgba(212,175,55,0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 6px 20px rgba(212,175,55,0.4); }
+        .btn-primary:active { transform: scale(0.95); }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .btn-secondary {
+            background: var(--bg-element); color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { background: rgba(212,175,55,0.08); color: var(--gold-light); border-color: var(--gold-main); }
+        .btn-success {
+            background: linear-gradient(135deg, var(--green-light), var(--green-mid));
+            color: white; box-shadow: 0 4px 15px rgba(30,106,89,0.3);
+        }
+        .btn-success:hover { filter: brightness(1.1); transform: translateY(-2px); }
+        .btn .icon { font-size: 16px; }
+
+        .check-animation {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; background: var(--green-light);
+            border-radius: 50%; color: white; font-size: 14px;
+            animation: checkBounce 0.4s ease-out;
+        }
+
+        /* Progress Bar */
+        .category-progress {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 20px; margin-bottom: 32px;
+        }
+        .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .progress-header .label { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+        .progress-header .percent { font-size: 18px; font-weight: 700; color: var(--gold-main); }
+        .progress-bar-bg { height: 8px; background: rgba(255,255,255,0.06); border-radius: var(--radius-full); overflow: hidden; }
+        .progress-bar-fill {
+            height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold-main), var(--gold-light));
+            border-radius: var(--radius-full); transition: width 1s cubic-bezier(0.4, 0, 0.2, 1); position: relative;
+        }
+        .progress-bar-fill::after {
+            content: ''; position: absolute; top: 0; right: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        /* Completion Celebration */
+        .completion-celebration {
+            display: none; text-align: center; padding: 40px;
+            background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+            border: 1px solid var(--green-light); border-radius: var(--radius-lg);
+            margin-bottom: 32px;
+        }
+        .completion-celebration.show { display: block; animation: scaleIn 0.5s ease-out; }
+        .completion-celebration .icon { font-size: 64px; margin-bottom: 16px; }
+        .completion-celebration .title { font-size: 24px; font-weight: 700; color: var(--gold-light); margin-bottom: 8px; }
+        .completion-celebration .text { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+        /* Reset Section */
+        .reset-section {
+            display: flex; justify-content: center; gap: 12px; margin-top: 32px; padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Mobile */
+        .mobile-toggle { display: none; position: fixed; top: 16px; right: 16px; z-index: 1001; width: 44px; height: 44px; background: var(--bg-element); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--gold-main); font-size: 20px; cursor: pointer; align-items: center; justify-content: center; }
+        .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-element); border-top: 1px solid var(--border); padding: 8px 16px; z-index: 1000; justify-content: space-around; }
+        .bottom-nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 12px; color: var(--text-secondary); text-decoration: none; font-size: 11px; font-weight: 500; transition: all 0.2s ease; border-radius: var(--radius-sm); }
+        .bottom-nav-item .icon { font-size: 22px; }
+        .bottom-nav-item:hover, .bottom-nav-item.active { color: var(--gold-main); }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-right: 0; }
+            .mobile-toggle { display: flex; }
+            .bottom-nav { display: flex; }
+            .page-header-section { padding: 80px 20px 24px; }
+            .header-title { font-size: 28px; }
+            .dashboard { padding: 20px 16px 100px; }
+            .progress-overview { grid-template-columns: 1fr; }
+            .category-tabs { padding: 0 4px; }
+            .adhkar-text { font-size: 18px; line-height: 2.2; padding: 12px; }
+            .adhkar-header { flex-direction: column; gap: 8px; }
+            .adhkar-actions { flex-wrap: wrap; }
+            .btn { padding: 10px 18px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo fade-in">
+            <h1>مَقْرَأَةُ ارْتَقِ</h1>
+            <p>ارتقِ بتلاوتك وداوم على حفظك</p>
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item fade-up delay-1"><a href="index.html" class="nav-link"><span class="nav-icon">🏠</span><span>الرئيسية</span></a></li>
+                <li class="nav-item fade-up delay-2"><a href="surah.html" class="nav-link"><span class="nav-icon">📖</span><span>سورة البقرة</span></a></li>
+                <li class="nav-item fade-up delay-3"><a href="tasmee3.html" class="nav-link"><span class="nav-icon">🎤</span><span>التسميع</span></a></li>
+                <li class="nav-item fade-up delay-4"><a href="adhkar.html" class="nav-link active"><span class="nav-icon">🤲</span><span>الأذكار</span></a></li>
+                <li class="nav-item fade-up delay-5"><a href="achievements.html" class="nav-link"><span class="nav-icon">🏆</span><span>الإنجازات</span></a></li>
+                <li class="nav-item fade-up delay-5"><a href="saved.html" class="nav-link"><span class="nav-icon">💾</span><span>المحفوظات</span></a></li>
+                <li class="nav-item fade-up delay-6"><a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span>إعدادات</span></a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer"><p>مَقْرَأَةُ ارْتَقِ © 2026</p></div>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header-section">
+            <div class="header-content">
+                <div class="header-badge fade-in">🤲 الأذكار والأدعية</div>
+                <h1 class="header-title fade-up delay-1">أذكار اليوم</h1>
+                <p class="header-subtitle fade-up delay-2">«مَنْ تَعَارَّ مِنَ اللَّيْلِ فَقَالَ: لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، الْحَمْدُ لِلهِ، وَسُبْحَانَ اللهِ، وَلَا إِلَهَ إِلَّا اللهُ، وَاللهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ، ثُمَّ قَالَ: اللَّهُمَّ اغْفِرْ لِي، أَوْ دَعَا؛ اسْتُجِيبَ لَهُ، فَإِنْ تَوَضَّأَ وَصَلَّى؛ قُبِلَتْ صَلَاتُهُ» — رواه البخاري ومسلم</p>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <!-- Progress Overview -->
+            <div class="progress-overview fade-up delay-2">
+                <div class="overview-card">
+                    <div class="icon-box">🤲</div>
+                    <div class="label">الأذكار المكتملة اليوم</div>
+                    <div class="value" id="completedAdhkar">0<span class="unit"> / <span id="totalAdhkar">0</span></span></div>
+                    <div class="sub" id="adhkarProgressText">ابدأ بأذكار الصباح</div>
+                </div>
+                <div class="overview-card">
+                    <div class="icon-box">📊</div>
+                    <div class="label">نسبة الإنجاز اليومي</div>
+                    <div class="value" id="completionPercent">0<span class="unit">%</span></div>
+                    <div class="sub" id="completionSub">استمر في المداومة</div>
+                </div>
+                <div class="overview-card">
+                    <div class="icon-box">🔥</div>
+                    <div class="label">أيام المداومة</div>
+                    <div class="value" id="streakDays">0</div>
+                    <div class="sub" id="streakSub">يوم</div>
+                </div>
+                <div class="overview-card">
+                    <div class="icon-box">⭐</div>
+                    <div class="label">إجمالي الأذكار</div>
+                    <div class="value" id="totalAllTime">0</div>
+                    <div class="sub">ذكر منذ البداية</div>
+                </div>
+            </div>
+
+            <!-- Category Progress -->
+            <div class="category-progress fade-up delay-3">
+                <div class="progress-header">
+                    <div class="label">تقدم الفئة الحالية: <strong id="currentCategoryName" style="color: var(--gold-light);">أذكار الصباح</strong></div>
+                    <div class="percent" id="categoryPercent">0%</div>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="categoryProgressBar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Completion Celebration -->
+            <div class="completion-celebration" id="completionCelebration">
+                <div class="icon">🎉</div>
+                <div class="title">بارك الله فيك!</div>
+                <div class="text">أكملت جميع أذكار هذه الفئة. استمر في المداومة على الأذكار فإنها نورٌ في حياتك.</div>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="category-tabs fade-up delay-3" id="categoryTabs"></div>
+
+            <!-- Adhkar List -->
+            <div class="adhkar-list fade-up delay-4" id="adhkarList"></div>
+
+            <!-- Reset Section -->
+            <div class="reset-section fade-up delay-5">
+                <button class="btn btn-secondary" onclick="resetCurrentCategory()">
+                    <span class="icon">🔄</span>
+                    <span>إعادة الفئة الحالية</span>
+                </button>
+                <button class="btn btn-secondary" onclick="resetAllAdhkar()">
+                    <span class="icon">🗑️</span>
+                    <span>إعادة جميع الأذكار</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span>الرئيسية</span></a>
+        <a href="surah.html" class="bottom-nav-item"><span class="icon">📖</span><span>البقرة</span></a>
+        <a href="tasmee3.html" class="bottom-nav-item"><span class="icon">🎤</span><span>تسميع</span></a>
+        <a href="adhkar.html" class="bottom-nav-item active"><span class="icon">🤲</span><span>أذكار</span></a>
+        <a href="settings.html" class="bottom-nav-item"><span class="icon">⚙️</span><span>إعدادات</span></a>
+    </nav>
+
+    <script src="js/main.js"></script>
+    <script>
+        // ==================== ADHKAR DATA — من صحيح الأذكار للألباني ====================
+        const adhkarData = {
+            morning: {
+                id: 'morning',
+                name: 'أذكار الصباح',
+                icon: '🌅',
+                description: 'أذكار ما بين الفجر والشروق',
+                adhkar: [
+                    {
+                        id: 'morning_1',
+                        text: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.',
+                        count: 1,
+                        source: 'مسلم',
+                        virtue: 'من قالها حين يصبح كان له أجر صدقة'
+                    },
+                    {
+                        id: 'morning_2',
+                        text: 'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.',
+                        count: 1,
+                        source: 'الترمذي',
+                        virtue: 'ذكر عظيم عند الاستيقاظ'
+                    },
+                    {
+                        id: 'morning_3',
+                        text: 'اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.',
+                        count: 1,
+                        source: 'أبو داود',
+                        virtue: 'من قالها حين يصبح أدى شكر يومه'
+                    },
+                    {
+                        id: 'morning_4',
+                        text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلاً.',
+                        count: 1,
+                        source: 'ابن ماجه',
+                        virtue: 'دعاء مستجاب عند الصباح'
+                    },
+                    {
+                        id: 'morning_5',
+                        text: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ.',
+                        count: 3,
+                        source: 'البخاري',
+                        virtue: 'الاستعاذة من الشيطان'
+                    },
+                    {
+                        id: 'morning_6',
+                        text: 'بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ.',
+                        count: 3,
+                        source: 'الترمذي',
+                        virtue: 'من قالها ثلاث مرات حين يصبح وثلاث مرات حين يمسي لم يضره شيء'
+                    },
+                    {
+                        id: 'morning_7',
+                        text: 'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالإِسْلاَمِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.',
+                        count: 3,
+                        source: 'أبو داود والترمذي',
+                        virtue: 'من قالها حين يصبح وحين يمسي كان حقاً على الله أن يرضيه'
+                    },
+                    {
+                        id: 'morning_8',
+                        text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.',
+                        count: 3,
+                        source: 'مسلم',
+                        virtue: 'من قالها ثلاث مرات في اليوم غفرت ذنوبه ولو كانت مثل زبد البحر'
+                    },
+                    {
+                        id: 'morning_9',
+                        text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ.',
+                        count: 1,
+                        source: 'ابن ماجه',
+                        virtue: 'دعاء العافية في الدنيا والآخرة'
+                    },
+                    {
+                        id: 'morning_10',
+                        text: 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.',
+                        count: 10,
+                        source: 'البخاري',
+                        virtue: 'من صلى علي عشراً صلى الله عليه عشراً'
+                    }
+                ]
+            },
+            evening: {
+                id: 'evening',
+                name: 'أذكار المساء',
+                icon: '🌙',
+                description: 'أذكار ما بين العصر والمغرب',
+                adhkar: [
+                    {
+                        id: 'evening_1',
+                        text: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.',
+                        count: 1,
+                        source: 'مسلم',
+                        virtue: 'من قالها حين يمسي كان له أجر صدقة'
+                    },
+                    {
+                        id: 'evening_2',
+                        text: 'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.',
+                        count: 1,
+                        source: 'الترمذي',
+                        virtue: 'ذكر عظيم عند المساء'
+                    },
+                    {
+                        id: 'evening_3',
+                        text: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.',
+                        count: 3,
+                        source: 'مسلم',
+                        virtue: 'من قالها ثلاث مرات حين يمسي لم يضره سامٌ في تلك الليلة'
+                    },
+                    {
+                        id: 'evening_4',
+                        text: 'اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلاَئِكَتَكَ وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لاَ إِلَهَ إِلاَّ أَنْتَ وَحْدَكَ لاَ شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.',
+                        count: 4,
+                        source: 'أبو داود والترمذي',
+                        virtue: 'من قالها أربع مرات أعتقه الله من النار'
+                    },
+                    {
+                        id: 'evening_5',
+                        text: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ.',
+                        count: 7,
+                        source: 'البخاري',
+                        virtue: 'قالها إبراهيم عليه السلام حين أُلقي في النار'
+                    },
+                    {
+                        id: 'evening_6',
+                        text: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ.',
+                        count: 1,
+                        source: 'البخاري',
+                        virtue: 'دعاء النبي صلى الله عليه وسلم للهم والحزن'
+                    },
+                    {
+                        id: 'evening_7',
+                        text: 'اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ.',
+                        count: 3,
+                        source: 'أبو داود والترمذي',
+                        virtue: 'دعاء العافية في الجسد والحواس'
+                    },
+                    {
+                        id: 'evening_8',
+                        text: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ.',
+                        count: 3,
+                        source: 'البخاري',
+                        virtue: 'الاستعاذة من الشيطان'
+                    }
+                ]
+            },
+            sleep: {
+                id: 'sleep',
+                name: 'أذكار النوم',
+                icon: '😴',
+                description: 'أذكار قبل النوم وعند الاستيقاظ',
+                adhkar: [
+                    {
+                        id: 'sleep_1',
+                        text: 'اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا.',
+                        count: 1,
+                        source: 'البخاري',
+                        virtue: 'ذكر النبي صلى الله عليه وسلم عند النوم'
+                    },
+                    {
+                        id: 'sleep_2',
+                        text: 'سُبْحَانَ اللَّهِ.',
+                        count: 33,
+                        source: 'البخاري ومسلم',
+                        virtue: 'من سبح الله ثلاثاً وثلاثين...'
+                    },
+                    {
+                        id: 'sleep_3',
+                        text: 'الْحَمْدُ لِلَّهِ.',
+                        count: 33,
+                        source: 'البخاري ومسلم',
+                        virtue: '...وحمد الله ثلاثاً وثلاثين...'
+                    },
+                    {
+                        id: 'sleep_4',
+                        text: 'اللَّهُ أَكْبَرُ.',
+                        count: 34,
+                        source: 'البخاري ومسلم',
+                        virtue: '...وكبر الله أربعاً وثلاثين...'
+                    },
+                    {
+                        id: 'sleep_5',
+                        text: 'بِسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.',
+                        count: 1,
+                        source: 'البخاري',
+                        virtue: 'ذكر عند النوم'
+                    },
+                    {
+                        id: 'sleep_6',
+                        text: 'اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.',
+                        count: 3,
+                        source: 'أبو داود والترمذي',
+                        virtue: 'دعاء النبي صلى الله عليه وسلم قبل النوم'
+                    },
+                    {
+                        id: 'sleep_7',
+                        text: 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا، وَآوَانَا، فَكَمْ مِمَّنْ لاَ كَافِيَ لَهُ وَلاَ مُؤْوِيَ.',
+                        count: 1,
+                        source: 'مسلم',
+                        virtue: 'شكر النعم عند النوم'
+                    }
+                ]
+            },
+            prayer: {
+                id: 'prayer',
+                name: 'أذكار الصلاة',
+                icon: '🕌',
+                description: 'أذكار قبل وبعد الصلاة',
+                adhkar: [
+                    {
+                        id: 'prayer_3',
+                        text: 'أَسْتَغْفِرُ اللَّهَ.',
+                        count: 3,
+                        source: 'مسلم',
+                        virtue: 'الاستغفار بعد الصلاة'
+                    },
+                    {
+                        id: 'prayer_4',
+                        text: 'اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالإِكْرَامِ.',
+                        count: 1,
+                        source: 'مسلم',
+                        virtue: 'ذكر بعد الصلاة المكتوبة'
+                    },
+                    {
+                        id: 'prayer_5',
+                        text: 'سُبْحَانَ اللَّهِ.',
+                        count: 33,
+                        source: 'مسلم',
+                        virtue: 'التسبيح بعد الصلاة'
+                    },
+                    {
+                        id: 'prayer_6',
+                        text: 'الْحَمْدُ لِلَّهِ.',
+                        count: 33,
+                        source: 'مسلم',
+                        virtue: 'التحميد بعد الصلاة'
+                    },
+                    {
+                        id: 'prayer_7',
+                        text: 'اللَّهُ أَكْبَرُ.',
+                        count: 33,
+                        source: 'مسلم',
+                        virtue: 'التكبير بعد الصلاة'
+                    },
+                    {
+                        id: 'prayer_8',
+                        text: 'لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.',
+                        count: 10,
+                        source: 'البخاري ومسلم',
+                        virtue: 'من قالها بعد صلاة الصبح وصلاة المغرب عشر مرات غفرت له ذنوبه'
+                    }
+                ]
+            },
+            ruqyah: {
+                id: 'ruqyah',
+                name: 'الرقية الشرعية',
+                icon: '🛡️',
+                description: 'آيات وأذكار للشفاء والحماية',
+                adhkar: [
+                    {
+                        id: 'ruqyah_1',
+                        text: 'أَعُوذُ بِاللَّهِ السَّمِيعِ الْعَلِيمِ مِنَ الشَّيْطَانِ الرَّجِيمِ.',
+                        count: 1,
+                        source: 'البخاري ومسلم',
+                        virtue: 'الاستعاذة من الشيطان'
+                    },
+                    {
+                        id: 'ruqyah_2',
+                        text: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾',
+                        count: 3,
+                        source: 'البخاري ومسلم',
+                        virtue: 'من قالها ثلاث مرات صباحاً وثلاث مرات مساءً كفته من كل شيء'
+                    },
+                    {
+                        id: 'ruqyah_3',
+                        text: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ﴾',
+                        count: 3,
+                        source: 'البخاري ومسلم',
+                        virtue: 'المعوذتان للحماية'
+                    },
+                    {
+                        id: 'ruqyah_4',
+                        text: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ﴾',
+                        count: 3,
+                        source: 'البخاري ومسلم',
+                        virtue: 'المعوذتان للحماية'
+                    },
+                    {
+                        id: 'ruqyah_5',
+                        text: 'آيَةُ الْكُرْسِيِّ: ﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ...﴾',
+                        count: 1,
+                        source: 'النسائي',
+                        virtue: 'من قالها عند النوم لم يزله الشيطان حتى يصبح'
+                    },
+                    {
+                        id: 'ruqyah_6',
+                        text: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْجُنُونِ وَالْجُذَامِ وَالْجُذَامِ وَمِنْ سَيِّئِ الأَسْقَامِ.',
+                        count: 1,
+                        source: 'أبو داود',
+                        virtue: 'دعاء للحماية من الأمراض'
+                    }
+                ]
+            },
+            istighfar: {
+                id: 'istighfar',
+                name: 'الاستغفار',
+                icon: '🙏',
+                description: 'أذكار الاستغفار والتوبة',
+                adhkar: [
+                    {
+                        id: 'istighfar_1',
+                        text: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ.',
+                        count: 100,
+                        source: 'الترمذي',
+                        virtue: 'من قالها مئة مرة في اليوم غفرت له ذنوبه ولو كانت مثل زبد البحر'
+                    },
+                    {
+                        id: 'istighfar_2',
+                        text: 'رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ.',
+                        count: 1,
+                        source: 'أبو داود والترمذي',
+                        virtue: 'دعاء التوبة'
+                    },
+                    {
+                        id: 'istighfar_3',
+                        text: 'اللَّهُمَّ أَنْتَ رَبِّي لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ.',
+                        count: 1,
+                        source: 'البخاري',
+                        virtue: 'سيد الاستغفار — من قالها حين يصبح مؤمناً بها فمات في يومه دخل الجنة'
+                    },
+                    {
+                        id: 'istighfar_4',
+                        text: 'سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ.',
+                        count: 1,
+                        source: 'مسلم',
+                        virtue: 'من قالها في مجلس غفر له ما فيه'
+                    },
+                    {
+                        id: 'istighfar_5',
+                        text: 'اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلِّهُ، دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلاَنِيَتَهُ وَسِرَّهُ.',
+                        count: 1,
+                        source: 'مسلم',
+                        virtue: 'دعاء الاستغفار الشامل'
+                    }
+                ]
+            },
+            travel: {
+                id: 'travel',
+                name: 'أذكار السفر',
+                icon: '✈️',
+                description: 'أذكار الركوب والسفر',
+                adhkar: [
+                    {
+                        id: 'travel_1',
+                        text: 'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ.',
+                        count: 1,
+                        source: 'مسلم',
+                        virtue: 'ذكر عند ركوب الدابة'
+                    },
+                    {
+                        id: 'travel_2',
+                        text: 'اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالأَهْلِ.',
+                        count: 1,
+                        source: 'مسلم',
+                        virtue: 'دعاء السفر الشامل'
+                    },
+                    {
+                        id: 'travel_3',
+                        text: 'اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى.',
+                        count: 1,
+                        source: 'مسلم',
+                        virtue: 'دعاء البر والتقوى في السفر'
+                    }
+                ]
+            },
+            food: {
+                id: 'food',
+                name: 'أذكار الطعام',
+                icon: '🍽️',
+                description: 'أذكار قبل وبعد الأكل',
+                adhkar: [
+                    {
+                        id: 'food_1',
+                        text: 'بِسْمِ اللَّهِ.',
+                        count: 1,
+                        source: 'البخاري ومسلم',
+                        virtue: 'من قاله عند الأكل بارك الله له في طعامه'
+                    },
+                                        {
+                        id: 'food_4',
+                        text: 'اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا خَيْرًا مِنْهُ.',
+                        count: 1,
+                        source: 'الترمذي',
+                        virtue: 'دعاء البركة في الطعام'
+                    },
+                    {
+                        id: 'food_2',
+                        text: 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَجَعَلَنَا مِنَ الْمُسْلِمِينَ.',
+                        count: 1,
+                        source: 'أبو داود والترمذي',
+                        virtue: 'شكر الله بعد الأكل'
+                    },
+                    {
+                        id: 'food_3',
+                        text: 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ.',
+                        count: 1,
+                        source: 'مسلم',
+                        virtue: 'شكر النعمة بعد الأكل'
+                    }
+                ]
+            }
+        };
+
+        let currentCategory = 'morning';
+        let adhkarProgress = {};
+
+        // ==================== INIT ====================
+        function init() {
+            loadProgress();
+            renderTabs();
+            renderAdhkar();
+            updateOverview();
+        }
+
+        function loadProgress() {
+            if (window.Artaqi) {
+                adhkarProgress = Artaqi.DataManager.get('adhkarProgress', {});
+            }
+            Object.keys(adhkarData).forEach(catId => {
+                if (!adhkarProgress[catId]) {
+                    adhkarProgress[catId] = {};
+                }
+            });
+        }
+
+        function saveProgress() {
+            if (window.Artaqi) {
+                Artaqi.DataManager.set('adhkarProgress', adhkarProgress);
+            }
+        }
+
+        // ==================== RENDER TABS ====================
+        function renderTabs() {
+            const container = document.getElementById('categoryTabs');
+            let html = '';
+            Object.values(adhkarData).forEach(cat => {
+                const isActive = cat.id === currentCategory;
+                html += `
+                    <button class="category-tab ${isActive ? 'active' : ''}" onclick="switchCategory('${cat.id}')">
+                        <span class="icon">${cat.icon}</span>
+                        <span>${cat.name}</span>
+                    </button>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function switchCategory(catId) {
+            currentCategory = catId;
+            renderTabs();
+            renderAdhkar();
+            updateOverview();
+            updateCategoryProgress();
+        }
+
+        // ==================== RENDER ADHKAR ====================
+        function renderAdhkar() {
+            const container = document.getElementById('adhkarList');
+            const category = adhkarData[currentCategory];
+            const progress = adhkarProgress[currentCategory] || {};
+
+            let html = '';
+            category.adhkar.forEach((adhkar, index) => {
+                const completed = progress[adhkar.id] || 0;
+                const isComplete = completed >= adhkar.count;
+                const isCardComplete = isComplete ? 'completed' : '';
+
+                html += `
+                    <div class="adhkar-card ${isCardComplete} fade-up delay-${Math.min(index + 1, 5)}" id="card_${adhkar.id}">
+                        <div class="adhkar-header">
+                            <div class="adhkar-title">${adhkar.text.substring(0, 50)}...</div>
+                            <div class="adhkar-badge ${isComplete ? 'completed' : ''}">
+                                ${isComplete ? '✓ مكتمل' : '⏳ ' + (adhkar.count - completed) + ' متبقي'}
+                            </div>
+                        </div>
+                        <div class="adhkar-text">${formatAdhkarText(adhkar.text)}</div>
+                        <div class="adhkar-meta">
+                            <div class="adhkar-source">المرجع: ${adhkar.source}</div>
+                            <div class="adhkar-virtue">${adhkar.virtue}</div>
+                        </div>
+                        <div class="adhkar-actions">
+                            <div class="counter-display">
+                                <span class="current" id="count_${adhkar.id}">${completed}</span>
+                                <span class="sep">/</span>
+                                <span class="target">${adhkar.count}</span>
+                            </div>
+                            <button class="btn ${isComplete ? 'btn-success' : 'btn-primary'}" 
+                                onclick="incrementAdhkar('${adhkar.id}')" 
+                                ${isComplete ? 'disabled' : ''}
+                                id="btn_${adhkar.id}">
+                                <span class="icon">${isComplete ? '✓' : '✚'}</span>
+                                <span>${isComplete ? 'مكتمل' : 'إكمال'}</span>
+                            </button>
+                            <button class="btn btn-secondary" onclick="resetAdhkar('${adhkar.id}')">
+                                <span class="icon">🔄</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function formatAdhkarText(text) {
+            return text.replace(/\u0640/g, 'ـ');
+        }
+
+        // ==================== INCREMENT ADHKAR ====================
+        function incrementAdhkar(adhkarId) {
+            if (!adhkarProgress[currentCategory]) {
+                adhkarProgress[currentCategory] = {};
+            }
+            const current = adhkarProgress[currentCategory][adhkarId] || 0;
+            const adhkar = adhkarData[currentCategory].adhkar.find(a => a.id === adhkarId);
+            
+            if (adhkar && current < adhkar.count) {
+                adhkarProgress[currentCategory][adhkarId] = current + 1;
+                saveProgress();
+                
+                const newCount = current + 1;
+                const isComplete = newCount >= adhkar.count;
+                
+                document.getElementById('count_' + adhkarId).textContent = newCount;
+                
+                const btn = document.getElementById('btn_' + adhkarId);
+                const card = document.getElementById('card_' + adhkarId);
+                const badge = card.querySelector('.adhkar-badge');
+                
+                if (isComplete) {
+                    btn.className = 'btn btn-success';
+                    btn.innerHTML = '<span class="icon">✓</span><span>مكتمل</span>';
+                    btn.disabled = true;
+                    card.classList.add('completed');
+                    badge.className = 'adhkar-badge completed';
+                    badge.innerHTML = '✓ مكتمل';
+                    
+                    if (window.Artaqi) {
+                        Artaqi.UI.toast('بارك الله فيك! أكملت هذا الذكر', '✓', 'success');
+                    }
+                    
+                    checkCategoryCompletion();
+                } else {
+                    badge.innerHTML = '⏳ ' + (adhkar.count - newCount) + ' متبقي';
+                }
+                
+                updateOverview();
+                updateCategoryProgress();
+            }
+        }
+
+        function resetAdhkar(adhkarId) {
+            if (adhkarProgress[currentCategory]) {
+                adhkarProgress[currentCategory][adhkarId] = 0;
+                saveProgress();
+                renderAdhkar();
+                updateOverview();
+                updateCategoryProgress();
+                
+                const celebration = document.getElementById('completionCelebration');
+                celebration.classList.remove('show');
+            }
+        }
+
+        // ==================== CATEGORY COMPLETION ====================
+        function checkCategoryCompletion() {
+            const category = adhkarData[currentCategory];
+            const progress = adhkarProgress[currentCategory] || {};
+            
+            const allComplete = category.adhkar.every(adhkar => {
+                const completed = progress[adhkar.id] || 0;
+                return completed >= adhkar.count;
+            });
+            
+            if (allComplete) {
+                const celebration = document.getElementById('completionCelebration');
+                celebration.classList.add('show');
+                
+                if (window.Artaqi) {
+                    Artaqi.UI.toast('🎉 أكملت جميع أذكار ' + category.name, '✓', 'success');
+                }
+            }
+        }
+
+        // ==================== UPDATE OVERVIEW ====================
+        function updateOverview() {
+            let totalCompleted = 0;
+            let totalAdhkar = 0;
+            let totalAllTime = 0;
+            
+            Object.values(adhkarData).forEach(category => {
+                category.adhkar.forEach(adhkar => {
+                    totalAdhkar++;
+                    const progress = adhkarProgress[category.id] || {};
+                    const completed = progress[adhkar.id] || 0;
+                    if (completed >= adhkar.count) {
+                        totalCompleted++;
+                    }
+                    totalAllTime += completed;
+                });
+            });
+            
+            document.getElementById('completedAdhkar').innerHTML = totalCompleted + '<span class="unit"> / <span id="totalAdhkar">' + totalAdhkar + '</span></span>';
+            document.getElementById('totalAdhkar').textContent = totalAdhkar;
+            
+            const percent = totalAdhkar > 0 ? Math.round((totalCompleted / totalAdhkar) * 100) : 0;
+            document.getElementById('completionPercent').innerHTML = percent + '<span class="unit">%</span>';
+            
+            if (percent === 0) {
+                document.getElementById('adhkarProgressText').textContent = 'ابدأ بأذكار الصباح';
+                document.getElementById('completionSub').textContent = 'استمر في المداومة';
+            } else if (percent < 50) {
+                document.getElementById('adhkarProgressText').textContent = 'أنت في الطريق، استمر!';
+                document.getElementById('completionSub').textContent = 'استمر في المداومة';
+            } else if (percent < 100) {
+                document.getElementById('adhkarProgressText').textContent = 'أكثر من النصف، بارك الله فيك!';
+                document.getElementById('completionSub').textContent = 'اقتربت من الإنجاز!';
+            } else {
+                document.getElementById('adhkarProgressText').textContent = 'مبارك! أكملت جميع الأذكار';
+                document.getElementById('completionSub').textContent = 'مداومة رائعة!';
+            }
+            
+            document.getElementById('totalAllTime').textContent = totalAllTime;
+            
+            if (window.Artaqi) {
+                const stats = Artaqi.StatsEngine.getAll();
+                document.getElementById('streakDays').textContent = stats.streakDays;
+                document.getElementById('streakSub').textContent = stats.streakDays === 1 ? 'يوم' : 'أيام';
+            }
+        }
+
+        function updateCategoryProgress() {
+            const category = adhkarData[currentCategory];
+            const progress = adhkarProgress[currentCategory] || {};
+            
+            let completedInCategory = 0;
+            category.adhkar.forEach(adhkar => {
+                const completed = progress[adhkar.id] || 0;
+                if (completed >= adhkar.count) {
+                    completedInCategory++;
+                }
+            });
+            
+            const percent = category.adhkar.length > 0 ? Math.round((completedInCategory / category.adhkar.length) * 100) : 0;
+            
+            document.getElementById('currentCategoryName').textContent = category.name;
+            document.getElementById('categoryPercent').textContent = percent + '%';
+            document.getElementById('categoryProgressBar').style.width = percent + '%';
+        }
+
+        // ==================== RESET ====================
+        function resetCurrentCategory() {
+            if (confirm('هل أنت متأكد من إعادة ' + adhkarData[currentCategory].name + '؟')) {
+                adhkarProgress[currentCategory] = {};
+                saveProgress();
+                renderAdhkar();
+                updateOverview();
+                updateCategoryProgress();
+                document.getElementById('completionCelebration').classList.remove('show');
+                
+                if (window.Artaqi) {
+                    Artaqi.UI.toast('تم إعادة ' + adhkarData[currentCategory].name, '🔄', 'success');
+                }
+            }
+        }
+
+        function resetAllAdhkar() {
+            if (confirm('هل أنت متأكد من إعادة جميع الأذكار؟ سيتم حذف جميع التقدم المسجل.')) {
+                adhkarProgress = {};
+                Object.keys(adhkarData).forEach(catId => {
+                    adhkarProgress[catId] = {};
+                });
+                saveProgress();
+                renderAdhkar();
+                updateOverview();
+                updateCategoryProgress();
+                document.getElementById('completionCelebration').classList.remove('show');
+                
+                if (window.Artaqi) {
+                    Artaqi.UI.toast('تم إعادة جميع الأذكار', '🗑️', 'success');
+                }
+            }
+        }
+
+        // ==================== SIDEBAR ====================
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.Artaqi) {
+                init();
+            } else {
+                setTimeout(function() {
+                    if (window.Artaqi) {
+                        init();
+                    }
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>
